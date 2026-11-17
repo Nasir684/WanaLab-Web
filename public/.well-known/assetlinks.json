@@ -1,11 +1,16 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "org.wanalab.twa",
       "sha256_cert_fingerprints": [
-        "57:09:CF:96:63:7B:B0:6B:06:92:76:60:45:6A:2C:70:29:25:CA:DF:67:95:F1:F3:7F:BB:AC:B2:BD:84:68:7A"
+        "57:09:CF:96:63:7B:B0:6B:06:92:76:60:45:6A:2C:70:29:25:CA:DF:67:95:F1:F3:7F:BB:AC:B2:BD:84:68:7A",
+        "00:A5:79:B6:1D:D9:99:2A:78:47:0B:23:2C:68:1F:D0:1B:8B:26:F0:05:BD:C3:34:B8:B5:AE:2A:34:CA:E3:74",
+        "BA:81:FD:C0:02:59:F1:55:92:7A:40:F8:F4:AA:66:1B:07:32:54:F5:2D:BB:C5:03:49:A6:1F:C9:6D:20:D1:A5",
+        "1C:99:50:2E:A4:5F:AD:B0:7F:B6:95:92:18:71:6C:F2:90:55:ED:1F:53:A7:EA:51:BE:FC:BE:E2:79:75:AF:8A"
       ]
     }
   }
