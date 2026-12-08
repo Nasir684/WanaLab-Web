@@ -1,6 +1,5 @@
-export type Language = { code: string; name: string; native: string; rtl?: boolean };
-
-export const LANGUAGES: Language[] = [
+// Universal language list
+export const LANGUAGES = [
   { code: "en", name: "English", native: "English" },
   { code: "ur", name: "Urdu", native: "اردو", rtl: true },
   { code: "ps", name: "Pashto", native: "پښتو", rtl: true },
@@ -58,5 +57,5 @@ export const LANGUAGES: Language[] = [
   { code: "la", name: "Latin", native: "Latina" },
 ];
 
-export const langByCode = (code: string) =>
+export const langByCode = (code) =>
   LANGUAGES.find((l) => l.code === code) || { code, name: code, native: code };
