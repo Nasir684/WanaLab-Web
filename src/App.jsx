@@ -154,7 +154,6 @@ const TYPE_TO_SLUG = {
   "bio": "bio-generator"
 }
 
-// ENGLISH ONLY - strip Urdu / Hindi / Arabic from toolTitles.js
 function onlyEnglish(text) {
   if (!text) return "";
   const first = String(text).split(" - ")[0] || "";
@@ -417,13 +416,13 @@ function Layout(){
       <Route path="/regex-tester" element={<RegexTester />} />
       <Route path="/binary-converter" element={<CodeMinifier />} />
       <Route path="/code-minifier" element={<CodeMinifier />} />
-      <Route path="/md5-generator" element={<JWTDecoder />} />
       <Route path="/jwt-decoder" element={<JWTDecoder />} />
       <Route path="/meta-tag-generator" element={<HTMLFormatter />} />
       <Route path="/html-formatter" element={<HTMLFormatter />} />
       <Route path="/hex-to-rgb" element={<CSSFormatter />} />
       <Route path="/css-formatter" element={<CSSFormatter />} />
       <Route path="/js-formatter" element={<JSFormatter />} />
+      <Route path="/md5-generator" element={<MD5Generator />} />
       <Route path="/sha256-generator" element={<SHA256Generator />} />
       <Route path="/ip-finder" element={<IPFinder />} />
       <Route path="/bmi-calculator" element={<BMICalculator />} />
@@ -551,4 +550,4 @@ Wana Based, Global Built - 61 Tools - Founder Nasir Khan - Wana, South Wazirista
 
 export default function App(){
   return (<BrowserRouter><Layout /></BrowserRouter>)
-  }
+ }
