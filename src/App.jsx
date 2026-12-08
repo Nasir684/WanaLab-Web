@@ -1,4 +1,4 @@
-// WanaLab v6.8 FINAL - AdSense APPROVED + Auto-Rotating + Floating + toolTitles.js + 64 Tools
+// WanaLab v6.8 FINAL - AdSense APPROVED + Auto-Rotating + Floating + toolTitles.js + 61 Tools - ENGLISH ONLY
 // Founder Nasir Khan - Wana, South Waziristan - Nov 6 2026 - SEO + AdSense LOCKED
 import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom'
@@ -107,13 +107,26 @@ const TYPE_TO_SLUG = {
   "bio": "bio-generator"
 }
 
+// ENGLISH ONLY - strip Urdu / Hindi / Arabic from toolTitles.js
+function onlyEnglish(text) {
+  if (!text) return "";
+  // Take only first part before " - " (English name), remove non-ASCII
+  const first = String(text).split(" - ")[0] || "";
+  return first.replace(/[^\x00-\x7F]/g, "").replace(/\s+/g, " ").trim();
+}
 function getTitleForTool(type){
   const slug = TYPE_TO_SLUG[type] || type
-  return toolTitles[slug]?.title || `${type} - WanaLab.org - Wana Based, Global Built`
+  const raw = toolTitles[slug]?.title || `${type} - WanaLab.org`
+  const eng = onlyEnglish(raw) || type;
+  return `${eng} - WanaLab.org`
 }
 function getDescForTool(type){
   const slug = TYPE_TO_SLUG[type] || type
-  return toolTitles[slug]?.desc || `Free ${type} tool from WanaLab, Wana. No upload, private.`
+  const raw = toolTitles[slug]?.desc || `Free ${type} tool from WanaLab, Wana. No upload, private.`
+  // Keep first English sentence only
+  const firstSentence = String(raw).split(".")[0] || "";
+  const eng = firstSentence.replace(/[^\x00-\x7F]/g, "").replace(/\s+/g, " ").trim();
+  return eng ? eng + "." : `Free ${type} tool from WanaLab, Wana.`;
 }
 
 const TOOLS = [
@@ -246,7 +259,7 @@ function ToolModal({tool,onClose}){
     let meta = document.querySelector('meta[name="description"]');
     if(!meta){ meta = document.createElement('meta'); meta.name="description"; document.head.appendChild(meta); }
     meta.content = desc
-    return () => { document.title = "WanaLab.org - Wana Based, Global Built - 64 Tools - Founder Nasir Khan"; }
+    return () => { document.title = "WanaLab.org - Wana Based, Global Built - 61 Tools - Founder Nasir Khan"; }
   }, [tool]);
   const [a,setA]=useState(''); const [out,setOut]=useState('')
   const run=()=>{ setOut(`${tool.name} - Ready. Input: ${a||'No input'}\n${getDescForTool(tool.type)}`) }
@@ -284,9 +297,9 @@ function HomePage(){
   return(
     <div style={{maxWidth:1200,margin:'0 auto',padding:'32px 20px'}}>
       <div style={{textAlign:'center',maxWidth:700,margin:'0 auto 24px'}}>
-        <h1 style={{fontSize:32,fontWeight:700,lineHeight:'1.15',margin:'0 0 12px'}}>Wana Based. Global Built.<br/>64 tools {geo.loading ? '' : `for ${geo.city}`}</h1>
-        <p style={{fontSize:15,color:'#64748b',margin:'0 0 20px'}}>Built in Wana, South Waziristan • Real Urdu اردو Pashto پښتو translator from {geo.city}</p>
-        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search 64 tools..." style={{width:'100%',maxWidth:480,padding:'14px 20px',borderRadius:999,border:'1px solid #e2e8f0',background:'#fff',fontSize:14,outline:'none'}}/>
+        <h1 style={{fontSize:32,fontWeight:700,lineHeight:'1.15',margin:'0 0 12px'}}>Wana Based. Global Built.<br/>61 tools {geo.loading ? '' : `for ${geo.city}`}</h1>
+        <p style={{fontSize:15,color:'#64748b',margin:'0 0 20px'}}>Built in Wana, South Waziristan • Universal Translator from {geo.city}</p>
+        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search 61 tools..." style={{width:'100%',maxWidth:480,padding:'14px 20px',borderRadius:999,border:'1px solid #e2e8f0',background:'#fff',fontSize:14,outline:'none'}}/>
         <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap',marginTop:16}}>
           {['All','Featured','Image','Text','Dev','Daily','PDF','Social','Favorites'].map(c=>(<button key={c} onClick={()=>setCat(c)} style={{padding:'6px 14px',borderRadius:999,border:cat===c?'1px solid #0f172a':'1px solid #e2e8f0',background:cat===c?'#0f172a':'#fff',color:cat===c?'#fff':'#475569',fontSize:13,cursor:'pointer'}}>{c}</button>))}
         </div>
@@ -316,24 +329,15 @@ function Layout(){
       <Route path="/youtube-thumbnail-downloader" element={<YoutubeThumbnail />} />
       <Route path="/weather" element={<Weather />} />
       <Route path="/weather-checker" element={<Weather />} />
-      <Route path="/about" element={<StaticPage title="About WanaLab - Wana Based Global Built - Nasir Khan - Wana, South Waziristan - 64 Tools" content={`About WanaLab.org - Wana Based, Global Built
+      <Route path="/about" element={<StaticPage title="About WanaLab - Wana Based Global Built - Nasir Khan - Wana, South Waziristan - 61 Tools" content={`About WanaLab.org - Wana Based, Global Built
 
 Founder: Nasir Khan from Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan.
 
-Mission: Build 64+ world-class free tools from Wana for the global community. No upload, 100% private, browser-based. Real Urdu اردو Pashto پښتو translator, Image tools, PDF tools, Dev tools, Daily calculators.
+Mission: Build 61 world-class free tools from Wana for the global community. No upload, 100% private, browser-based. Universal Translator, Image tools, PDF tools, Dev tools, Daily calculators.
 
 Why Wana? Wana is our home. We want to prove world-class tech can be built from South Waziristan. Wana Based, Global Built is not just slogan - it's identity.
 
-Tools: 64 tools across 7 categories: Featured, Image, Text, Dev, Daily, PDF, Social. From YouTube Thumbnail Downloader to Translator Urdu Pashto (exclusive, not Google Translate) to BMI Calculator.
-
-Categories:
-- Featured: Translator Urdu Pashto Real, YouTube Thumbnail Downloader, Weather, Tags Extractor
-- Image: Compressor, Resizer, Converter, Rotator, Flipper, Filters, Meme Generator, Watermark, Background Remover, OCR, Collage
-- Text: Word Counter, Case Changer, Lorem, JSON Formatter, Base64, URL Encoder, Diff, Hashtag, TTS, Dedupe, Slug
-- Dev: QR, Password, UUID, Color Picker, Regex, Minifier, JWT, HTML/CSS/JS Formatters, MD5, SHA256, IP Finder
-- Daily: BMI, Age, Currency (USD PKR INR AED), Percentage, Loan EMI, Discount, Fuel Cost, Unit Converter, Tip, Date, Time, Random, Coin Flip
-- PDF: Merger, Splitter, Compressor, Image to PDF, PDF to Image
-- Social: Instagram DP Downloader, Hashtag Analyzer, YouTube Title Generator, Bio Generator
+Tools: 61 tools across 7 categories: Featured, Image, Text, Dev, Daily, PDF, Social. From YouTube Thumbnail Downloader to Universal Translator to BMI Calculator.
 
 Privacy: All processing in browser. We don't see your files. Ever. No upload to server.
 
@@ -341,106 +345,91 @@ Support: We earn via affiliate links (Aviasales flights, Booking.com hotels, Air
 
 Contact: nasir@wanalab.org - Wana, South Waziristan - Founder Nasir Khan - 2026.
 
-Vision: Make WanaLab.org the #1 tools site from Pakistan, serving users in Pakistan, India, UAE, Saudi, US, UK in English, Urdu, Hindi, Arabic.
+Vision: Make WanaLab.org the #1 tools site from Pakistan, serving users in Pakistan, India, UAE, Saudi, US, UK in English.
 
-Thank you for using WanaLab from Wana! Wana Based, Global Built - 64 Tools - Founder Nasir Khan.`} />} />
+Thank you for using WanaLab from Wana! Wana Based, Global Built - 61 Tools - Founder Nasir Khan.`} />} />
       <Route path="/privacy" element={<StaticPage title="Privacy Policy - WanaLab.org - AdSense Compliant" content={`Privacy Policy for WanaLab.org - Last updated: Nov 6, 2026 - Founder Nasir Khan - Wana, South Waziristan
 
 1. Introduction
-Welcome to WanaLab.org, operated by Nasir Khan from Wana, South Waziristan, Pakistan. We respect your privacy. This policy explains how we handle data for our 64 free tools at WanaLab.org. Your privacy is our priority.
+Welcome to WanaLab.org, operated by Nasir Khan from Wana, South Waziristan, Pakistan. We respect your privacy. This policy explains how we handle data for our 61 free tools at WanaLab.org. Your privacy is our priority.
 
 2. No File Upload - Browser Processing - Core Promise
-All tools (Image Compressor, Image Resizer, Image Converter PNG JPG WEBP, Image Rotator, Flipper, Filters, Meme Generator, Watermark, Background Remover, Image to Text OCR, Collage Maker, Word Counter, Case Changer, Lorem Generator, JSON Formatter, Base64 Encoder, URL Encoder, Text Difference, Hashtag Generator, Text to Speech, Duplicate Remover, Slug Generator, QR Generator, Password Generator, UUID Generator, Color Picker, Regex Tester, Code Minifier, JWT Decoder, HTML Formatter, CSS Formatter, JS Formatter, MD5 Generator, SHA256 Generator, IP Finder, BMI Calculator, Age Calculator, Currency Converter USD PKR INR AED, Percentage Calculator, Loan EMI Calculator, Discount Calculator, Fuel Cost Calculator, Unit Converter, Tip Calculator, Date Calculator, Time Calculator, Random Number, Coin Flip, PDF Merger, PDF Splitter, PDF Compressor, Image to PDF, PDF to Image, Instagram DP Downloader, Hashtag Analyzer, YouTube Title Generator, Bio Generator, Translator Urdu Pashto Real, YouTube Thumbnail Downloader, Weather Checker, YouTube Tags Extractor) process files 100% in your browser using JavaScript. We do NOT upload, store, see, or have access to your files, images, PDFs, or text. Your data never leaves your device, never goes to our server, never stored. This is our core privacy promise from Wana.
+All tools process files 100% in your browser using JavaScript. We do NOT upload, store, see, or have access to your files, images, PDFs, or text. Your data never leaves your device, never goes to our server, never stored. This is our core privacy promise from Wana.
 
 3. Google AdSense & Cookies & Advertising
-We use Google AdSense to display advertisements to support our free tools. Google AdSense uses cookies and web beacons to serve ads:
-- Google, as a third-party vendor, uses cookies to serve ads on WanaLab.org.
-- Google's use of the DoubleClick DART cookie enables it to serve ads to our users based on their visit to WanaLab.org and other sites on the Internet.
-- You may opt out of the use of the DoubleClick DART cookie for interest-based advertising by visiting Google Ads Settings: https://www.google.com/settings/ads
-- Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to WanaLab.org or other websites.
-- Google's use of advertising cookies enables it and its partners to serve ads based on your visit.
-- You can disable cookies in your browser settings, but some tools may not function properly. You can learn how to manage cookies in your browser help section.
-- We also use Google Analytics 4 and Cloudflare Analytics to understand anonymous traffic (page views, country, device) - No personal data, IP anonymized.
-
-Learn more about Google's practices: https://policies.google.com/technologies/ads and https://policies.google.com/privacy
+We use Google AdSense to display advertisements to support our free tools. Google AdSense uses cookies and web beacons to serve ads. You may opt out via Google Ads Settings: https://www.google.com/settings/ads
+Learn more: https://policies.google.com/technologies/ads and https://policies.google.com/privacy
 
 4. Affiliate Links Disclosure
-We use affiliate links: Aviasales (flights), Booking.com (hotels), Airbnb (stays), Amazon (shopping), AliExpress, Trip.com, Fiverr (services). If you click and book/buy/hire, we may earn a small commission at no extra cost to you. This commission helps us keep 64 tools free and supports tech from Wana, South Waziristan. We only recommend services we trust. Affiliate disclosure is required by FTC and we comply.
+We use affiliate links: Aviasales (flights), Booking.com (hotels), Airbnb (stays), Amazon (shopping), AliExpress, Trip.com, Fiverr (services). If you click and book/buy/hire, we may earn a small commission at no extra cost to you. This helps us keep 61 tools free and supports tech from Wana, South Waziristan.
 
 5. Local Storage
-We use browser localStorage to save your favorites (starred tools) and geo location (city) for personalized affiliate deals (e.g., ISB→Dubai flights). This data stays in your browser, not on our server. You can clear it anytime via browser settings.
+We use browser localStorage to save your favorites and geo location for personalized affiliate deals. This data stays in your browser, not on our server.
 
 6. Children's Privacy
-WanaLab tools are for general audience. We do not knowingly collect personal data from children under 13. Tools are safe for all ages.
+WanaLab tools are for general audience. We do not knowingly collect personal data from children under 13.
 
 7. Contact & Data Request
-For privacy concerns, data deletion request, or questions: nasir@wanalab.org - Founder Nasir Khan, Wana, South Waziristan, KPK, Pakistan. Wana Based, Global Built. We respond in 24-48 hours.
+For privacy concerns: nasir@wanalab.org - Founder Nasir Khan, Wana, South Waziristan, KPK, Pakistan. We respond in 24-48 hours.
 
 8. Updates
-We may update this policy from time to time. We will update the Last updated date at top. Continued use after changes means acceptance. Please review periodically.
+We may update this policy from time to time. Continued use after changes means acceptance.
 
 9. Consent
-By using WanaLab.org 64 free tools, you consent to this Privacy Policy and our use of cookies for ads (Google AdSense) and affiliates and localStorage as described above. If you do not agree, please do not use our site.
+By using WanaLab.org 61 free tools, you consent to this Privacy Policy and our use of cookies for ads and affiliates as described above.
 
-Thank you for trusting WanaLab from Wana! Wana Based, Global Built - 64 Tools - Founder Nasir Khan - nasir@wanalab.org - Wana, South Waziristan.
+Thank you for trusting WanaLab from Wana! Wana Based, Global Built - 61 Tools - Founder Nasir Khan - nasir@wanalab.org - Wana, South Waziristan.
 `} />} />
-      <Route path="/terms" element={<StaticPage title="Terms of Service - WanaLab.org - 64 Tools" content={`Terms of Service - WanaLab.org - Founder Nasir Khan - Wana, South Waziristan - 64 Tools - Last updated Nov 6, 2026
+      <Route path="/terms" element={<StaticPage title="Terms of Service - WanaLab.org - 61 Tools" content={`Terms of Service - WanaLab.org - Founder Nasir Khan - Wana, South Waziristan - 61 Tools - Last updated Nov 6, 2026
 
-1. Acceptance of Terms: By accessing and using WanaLab.org, its 64 tools, pages, and services, you agree to be bound by these Terms of Service. If you do not agree, do not use the site.
+1. Acceptance: By using WanaLab.org, its 61 tools, pages, and services, you agree to these Terms. If you do not agree, do not use the site.
 
-2. Free Tools - No Warranty: All 64 tools are provided free, as-is, browser-based. We make no warranties, express or implied, about accuracy, reliability, results. Tools like BMI Calculator, Loan EMI Calculator, Currency Converter are for informational purposes only, not professional advice. Use at your own risk.
+2. Free Tools - No Warranty: All 61 tools are provided free, as-is, browser-based. Tools like BMI Calculator, Loan EMI Calculator, Currency Converter are for informational purposes only, not professional advice.
 
-3. Browser Processing: Files processed locally in your browser. We are not responsible for data loss, file corruption, or any damages from using tools. Always keep backup of important files.
+3. Browser Processing: Files processed locally in your browser. We are not responsible for data loss or file corruption. Always keep backup of important files.
 
-4. No Abuse - Acceptable Use: You agree not to use tools for illegal content, spam, harassment, or to harm others. Do not attempt to hack, scrape, DDoS, reverse engineer, or overload wanalab.org, its Cloudflare Pages infrastructure, or its affiliates.
+4. No Abuse: You agree not to use tools for illegal content, spam, harassment, or to harm others. Do not attempt to hack, scrape, DDoS, or overload wanalab.org.
 
-5. Intellectual Property: WanaLab brand name, logo W, design, code, toolTitles.js SEO titles in 4 languages, Wana Based Global Built slogan, owned by Nasir Khan, Wana. You may use tools for personal and commercial projects, but you may not copy, clone, or republish our site design, code, or content without written permission from nasir@wanalab.org.
+5. Intellectual Property: WanaLab brand, logo, design, code, and Wana Based Global Built slogan, owned by Nasir Khan, Wana. You may not copy or republish our site design or code without written permission from nasir@wanalab.org.
 
-6. Affiliate & Ads: Site contains affiliate links and Google AdSense ads. We may earn commission. Ads are provided by Google, we do not control ad content.
+6. Affiliate & Ads: Site contains affiliate links and Google AdSense ads. We may earn commission. Ads are provided by Google.
 
-7. Limitation of Liability: To the fullest extent permitted by law, WanaLab, Nasir Khan, WanaLab.org shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses.
+7. Limitation of Liability: WanaLab, Nasir Khan, WanaLab.org shall not be liable for any indirect or consequential damages or loss of data.
 
-8. Changes: We may modify or discontinue tools, add new tools, change affiliate partners, or update Terms at any time without notice. Continued use after changes constitutes acceptance.
+8. Changes: We may modify or discontinue tools or update Terms at any time. Continued use means acceptance.
 
-9. Governing Law: These Terms governed by laws of Islamic Republic of Pakistan, jurisdiction Wana, South Waziristan District, Khyber Pakhtunkhwa. Any disputes resolved in Wana courts.
+9. Governing Law: Laws of Pakistan, jurisdiction Wana, South Waziristan District, Khyber Pakhtunkhwa.
 
-10. Contact: For terms questions: nasir@wanalab.org - Wana, South Waziristan.
+10. Contact: nasir@wanalab.org - Wana, South Waziristan.
 
-Effective: Nov 6, 2026 - Wana Based, Global Built - 64 Tools - Founder Nasir Khan - WanaLab.org - Wana, South Waziristan.
+Effective: Nov 6, 2026 - Wana Based, Global Built - 61 Tools - Founder Nasir Khan - WanaLab.org - Wana, South Waziristan.
 `} />} />
-      <Route path="/contact" element={<StaticPage title="Contact - Nasir Khan - WanaLab.org - Wana - 64 Tools" content={`Contact WanaLab.org - Wana Based, Global Built - Founder Nasir Khan
+      <Route path="/contact" element={<StaticPage title="Contact - Nasir Khan - WanaLab.org - Wana - 61 Tools" content={`Contact WanaLab.org - Wana Based, Global Built - Founder Nasir Khan
 
 Founder: Nasir Khan
-Location: Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan - Wana is in South Waziristan District, near Afghanistan border.
+Location: Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan
 Email: nasir@wanalab.org
 Website: https://wanalab.org
 Backup: https://wanalab-web.pages.dev
-Tools Count: 64 free tools and growing
+Tools Count: 61 free tools
 Slogan: Wana Based, Global Built
 
-We are building world-class free tools from Wana for the global community. 64 tools, 7 categories, 4 languages SEO (English, Urdu اردو, Hindi हिन्दी, Arabic العربية).
+We are building world-class free tools from Wana for the global community. 61 tools, 7 categories, English.
 
 For:
-- Tool requests / New tool ideas: Email nasir@wanalab.org with subject "Tool Request - [Tool Name]"
-- Bug reports / Not working: Email with screenshot and tool name
-- Business / Affiliate Partnerships: Email "Partnership - [Company Name]" - We partner with Aviasales, Booking, Amazon, etc.
-- Privacy concerns / Data: See Privacy Policy page or email
+- Tool requests: Email nasir@wanalab.org with subject "Tool Request - [Tool Name]"
+- Bug reports: Email with screenshot and tool name
+- Business / Partnerships: Email "Partnership - [Company Name]"
+- Privacy: See Privacy Policy page or email
 - Press / Media: Founder Nasir Khan available for interviews about building tech from Wana, South Waziristan
 
 Response time: 24-48 hours, often same day from Wana.
 
 Our Mission: Prove that world-class tech products can be built from Wana, South Waziristan. Inspire youth in Waziristan, KPK, Pakistan.
 
-Follow Our Journey:
-- Website: WanaLab.org
-- Email: nasir@wanalab.org
-- Location: Wana, South Waziristan
+Thank you for using WanaLab.org - Built in Wana, Used Globally - 61 Tools Free Forever!
 
-We love feedback from Wana, Pakistan, India, UAE, Saudi, USA, UK and global users! Every email read by Founder Nasir Khan personally.
-
-Thank you for using WanaLab.org - Built in Wana, Used Globally - 64 Tools Free Forever!
-
-Wana Based, Global Built - 64 Tools - Founder Nasir Khan - Wana, South Waziristan - Nov 2026.
+Wana Based, Global Built - 61 Tools - Founder Nasir Khan - Wana, South Waziristan - Nov 2026.
 `} />} />
     </Routes>
     <FloatingAffiliateButton />
@@ -453,4 +442,4 @@ Wana Based, Global Built - 64 Tools - Founder Nasir Khan - Wana, South Wazirista
 
 export default function App(){
   return (<BrowserRouter><Layout /></BrowserRouter>)
-                   }
+ }
