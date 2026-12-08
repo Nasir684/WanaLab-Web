@@ -11,12 +11,9 @@ const SIZES = [
 function extractId(input) {
   const s = input.trim();
   if (!s) return null;
-  // Plain 11-char ID
   if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
-  // watch?v=, youtu.be/, shorts/, live/, embed/, v/
   const m = s.match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/|v\/)([a-zA-Z0-9_-]{11})/);
   if (m) return m[1];
-  // ?vi= or /watch/...
   const m2 = s.match(/[?&]vi?=([a-zA-Z0-9_-]{11})/);
   if (m2) return m2[1];
   return null;
@@ -68,7 +65,6 @@ export default function YoutubeThumbnail() {
       a.click();
       URL.revokeObjectURL(a.href);
     } catch {
-      // CORS / Max HD missing — open full image instead
       window.open(url, "_blank");
     }
     finally { setDownloading(""); }
@@ -87,15 +83,15 @@ export default function YoutubeThumbnail() {
       <h1>▶️ YouTube Thumbnail Downloader</h1>
       <p style={{ color: "#666", fontSize: 14 }}>Download HD thumbnails in Full HD 1080p, SD, HQ, MQ. No watermark. Free. Works for Watch, Shorts & Live.</p>
 
-      <div style={{ display: "flex", gap: 8, marginTop: 20 }}>
+      <div style={{ display: "flex", gap: 8, marginTop: 20, flexWrap: "wrap" }}>
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") onGet(); }}
           placeholder="Paste YouTube link — youtube.com/watch?v=... / youtu.be/... / Shorts..."
-          style={{ flex: 1, padding: 14, borderRadius: 12, border: "1px solid #e2e8f0" }}
+          style={{ flex: "1 1 240px", minWidth: 0, padding: 14, borderRadius: 12, border: "1px solid #e2e8f0" }}
         />
-        <button onClick={onGet} disabled={loading} style={{ padding: "14px 20px", borderRadius: 12, background: "#000", color: "#fff", fontWeight: 700 }}>
+        <button onClick={onGet} disabled={loading} style={{ flex: "1 1 140px", padding: "14px 20px", borderRadius: 12, background: "#000", color: "#fff", fontWeight: 700 }}>
           {loading ? "..." : "Get Thumbnail →"}
         </button>
       </div>
@@ -136,8 +132,8 @@ export default function YoutubeThumbnail() {
                 <div style={{ padding: 12 }}>
                   <div style={{ fontWeight: 700, fontSize: 14 }}>{s.label} — {s.size}</div>
                   <div style={{ fontSize: 11, color: "#666", wordBreak: "break-all", marginTop: 4 }}>{thumbUrl(videoId, s.file)}</div>
-                  <div style={{ display: "flex", gap: 6, marginTop: 10 }}>
-                    <button onClick={() => onDownload(s)} style={{ flex: 1, padding: "8px", borderRadius: 10, background: "#000", color: "#fff", fontWeight: 700, fontSize: 12 }}>
+                  <div style={{ display: "flex", gap: 6, marginTop: 10, flexWrap: "wrap" }}>
+                    <button onClick={() => onDownload(s)} style={{ flex: "1 1 100px", padding: "8px", borderRadius: 10, background: "#000", color: "#fff", fontWeight: 700, fontSize: 12 }}>
                       {downloading === s.key ? "Downloading..." : "⬇ Download"}
                     </button>
                     <button onClick={() => copyText(thumbUrl(videoId, s.file))} style={{ padding: "8px 12px", borderRadius: 10, fontSize: 12 }}>📋 Copy</button>
@@ -164,4 +160,4 @@ export default function YoutubeThumbnail() {
       )}
     </main>
   );
-}
+                  }
