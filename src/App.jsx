@@ -7,6 +7,8 @@ import Translator from './pages/Translator.jsx'
 import YoutubeThumbnail from './pages/YoutubeThumbnail.jsx'
 import Weather from './pages/Weather.jsx'
 import YoutubeTags from './pages/YoutubeTags.jsx'
+import ImageCompressor from './pages/ImageCompressor.jsx'
+import ImageResizer from './pages/ImageResizer.jsx'
 
 const AFFILIATE = {
   aviasales_marker: 'YOUR_AVIASALES_MARKER',
@@ -304,7 +306,7 @@ function HomePage(){
         </div>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(190px, 1fr))',gap:14}}>
-        {filtered.map(t=>(<div key={t.name} onClick={()=>{ if(t.type==="translatetool"){ navigate("/translator"); } else if(t.type==="ytthumb"){ navigate("/youtube-thumbnail-downloader"); } else if(t.type==="weathertool"){ navigate("/weather"); } else if(t.type==="yttags"){ navigate("/youtube-tags"); } else { setActiveTool(t); } }} style={{background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:16,cursor:'pointer'}}><div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}><div style={{width:40,height:40,borderRadius:10,background:`${t.color}14`,color:t.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{t.icon}</div><button onClick={e=>{e.stopPropagation(); setFav(p=>p.includes(t.name)?p.filter(x=>x!==t.name):[...p,t.name])}} style={{background:'transparent',border:0,cursor:'pointer',color:fav.includes(t.name)?'#f59e0b':'#cbd5e1'}}>{fav.includes(t.name)?'★':'☆'}</button></div><div style={{fontWeight:600,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b'}}>{getTitleForTool(t.type).split('-')[0].trim()}</div></div>))}
+        {filtered.map(t=>(<div key={t.name} onClick={()=>{ if(t.type==="translatetool"){ navigate("/translator"); } else if(t.type==="ytthumb"){ navigate("/youtube-thumbnail-downloader"); } else if(t.type==="weathertool"){ navigate("/weather"); } else if(t.type==="yttags"){ navigate("/youtube-tags"); } else if(t.type==="compressor"){ navigate("/image-compressor"); } else if(t.type==="resizer"){ navigate("/image-resizer"); } else { setActiveTool(t); } }} style={{background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:16,cursor:'pointer'}}><div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}><div style={{width:40,height:40,borderRadius:10,background:`${t.color}14`,color:t.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{t.icon}</div><button onClick={e=>{e.stopPropagation(); setFav(p=>p.includes(t.name)?p.filter(x=>x!==t.name):[...p,t.name])}} style={{background:'transparent',border:0,cursor:'pointer',color:fav.includes(t.name)?'#f59e0b':'#cbd5e1'}}>{fav.includes(t.name)?'★':'☆'}</button></div><div style={{fontWeight:600,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b'}}>{getTitleForTool(t.type).split('-')[0].trim()}</div></div>))}
       </div>
       {activeTool && <ToolModal tool={activeTool} onClose={()=>setActiveTool(null)}/>}
     </div>
@@ -330,6 +332,8 @@ function Layout(){
       <Route path="/weather-checker" element={<Weather />} />
       <Route path="/youtube-tags" element={<YoutubeTags />} />
       <Route path="/youtube-tags-extractor" element={<YoutubeTags />} />
+      <Route path="/image-compressor" element={<ImageCompressor />} />
+      <Route path="/image-resizer" element={<ImageResizer />} />
       <Route path="/about" element={<StaticPage title="About WanaLab - Wana Based Global Built - Nasir Khan - Wana, South Waziristan - 61 Tools" content={`About WanaLab.org - Wana Based, Global Built
 
 Founder: Nasir Khan from Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan.
@@ -443,4 +447,4 @@ Wana Based, Global Built - 61 Tools - Founder Nasir Khan - Wana, South Wazirista
 
 export default function App(){
   return (<BrowserRouter><Layout /></BrowserRouter>)
-  }
+ }
