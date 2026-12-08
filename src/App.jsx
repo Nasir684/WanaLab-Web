@@ -28,6 +28,31 @@ import TextDifference from './pages/TextDifference.jsx'
 import HashtagGenerator from './pages/HashtagGenerator.jsx'
 import TextToSpeech from './pages/TextToSpeech.jsx'
 import DuplicateRemover from './pages/DuplicateRemover.jsx'
+import SlugGenerator from './pages/SlugGenerator.jsx'
+import QRGenerator from './pages/QRGenerator.jsx'
+import PasswordGenerator from './pages/PasswordGenerator.jsx'
+import UUIDGenerator from './pages/UUIDGenerator.jsx'
+import ColorPicker from './pages/ColorPicker.jsx'
+import RegexTester from './pages/RegexTester.jsx'
+import CodeMinifier from './pages/CodeMinifier.jsx'
+import JWTDecoder from './pages/JWTDecoder.jsx'
+import HTMLFormatter from './pages/HTMLFormatter.jsx'
+import CSSFormatter from './pages/CSSFormatter.jsx'
+import JSFormatter from './pages/JSFormatter.jsx'
+import MD5Generator from './pages/MD5Generator.jsx'
+import SHA256Generator from './pages/SHA256Generator.jsx'
+import IPFinder from './pages/IPFinder.jsx'
+import BMICalculator from './pages/BMICalculator.jsx'
+import AgeCalculator from './pages/AgeCalculator.jsx'
+import CurrencyConverter from './pages/CurrencyConverter.jsx'
+import PercentageCalculator from './pages/PercentageCalculator.jsx'
+import EMICalculator from './pages/EMICalculator.jsx'
+import DiscountCalculator from './pages/DiscountCalculator.jsx'
+import FuelCostCalculator from './pages/FuelCostCalculator.jsx'
+import UnitConverter from './pages/UnitConverter.jsx'
+import TipCalculator from './pages/TipCalculator.jsx'
+import DateCalculator from './pages/DateCalculator.jsx'
+import TimeCalculator from './pages/TimeCalculator.jsx'
 
 const AFFILIATE = {
   aviasales_marker: 'YOUR_AVIASALES_MARKER',
@@ -325,7 +350,7 @@ function HomePage(){
         </div>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(190px, 1fr))',gap:14}}>
-        {filtered.map(t=>(<div key={t.name} onClick={()=>{ if(t.type==="translatetool"){ navigate("/translator"); } else if(t.type==="ytthumb"){ navigate("/youtube-thumbnail-downloader"); } else if(t.type==="weathertool"){ navigate("/weather"); } else if(t.type==="yttags"){ navigate("/youtube-tags"); } else if(t.type==="compressor"){ navigate("/image-compressor"); } else if(t.type==="resizer"){ navigate("/image-resizer"); } else if(t.type==="converter"){ navigate("/image-converter"); } else if(t.type==="rotator"){ navigate("/image-rotator"); } else if(t.type==="flipper"){ navigate("/image-flipper"); } else if(t.type==="filters"){ navigate("/image-filters"); } else if(t.type==="meme"){ navigate("/meme-generator"); } else if(t.type==="watermark"){ navigate("/watermark"); } else if(t.type==="bgremove"){ navigate("/background-remover"); } else if(t.type==="ocr"){ navigate("/image-to-text"); } else if(t.type==="collage"){ navigate("/collage-maker"); } else if(t.type==="wordcount"){ navigate("/word-counter"); } else if(t.type==="case"){ navigate("/case-converter"); } else if(t.type==="lorem"){ navigate("/lorem-ipsum"); } else if(t.type==="jsonfmt"){ navigate("/json-formatter"); } else if(t.type==="b64text"){ navigate("/base64-encoder"); } else if(t.type==="urlenc"){ navigate("/url-encoder"); } else if(t.type==="diff"){ navigate("/text-difference"); } else if(t.type==="hashtag"){ navigate("/hashtag-generator"); } else if(t.type==="tts"){ navigate("/text-to-speech"); } else if(t.type==="dedupe"){ navigate("/duplicate-remover"); } else { setActiveTool(t); } }} style={{background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:16,cursor:'pointer'}}><div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}><div style={{width:40,height:40,borderRadius:10,background:`${t.color}14`,color:t.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{t.icon}</div><button onClick={e=>{e.stopPropagation(); setFav(p=>p.includes(t.name)?p.filter(x=>x!==t.name):[...p,t.name])}} style={{background:'transparent',border:0,cursor:'pointer',color:fav.includes(t.name)?'#f59e0b':'#cbd5e1'}}>{fav.includes(t.name)?'★':'☆'}</button></div><div style={{fontWeight:600,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b'}}>{getTitleForTool(t.type).split('-')[0].trim()}</div></div>))}
+        {filtered.map(t=>(<div key={t.name} onClick={()=>{ if(t.type==="translatetool"){ navigate("/translator"); } else if(t.type==="ytthumb"){ navigate("/youtube-thumbnail-downloader"); } else if(t.type==="weathertool"){ navigate("/weather"); } else if(t.type==="yttags"){ navigate("/youtube-tags"); } else if(t.type==="compressor"){ navigate("/image-compressor"); } else if(t.type==="resizer"){ navigate("/image-resizer"); } else if(t.type==="converter"){ navigate("/image-converter"); } else if(t.type==="rotator"){ navigate("/image-rotator"); } else if(t.type==="flipper"){ navigate("/image-flipper"); } else if(t.type==="filters"){ navigate("/image-filters"); } else if(t.type==="meme"){ navigate("/meme-generator"); } else if(t.type==="watermark"){ navigate("/watermark"); } else if(t.type==="bgremove"){ navigate("/background-remover"); } else if(t.type==="ocr"){ navigate("/image-to-text"); } else if(t.type==="collage"){ navigate("/collage-maker"); } else if(t.type==="wordcount"){ navigate("/word-counter"); } else if(t.type==="case"){ navigate("/case-converter"); } else if(t.type==="lorem"){ navigate("/lorem-ipsum"); } else if(t.type==="jsonfmt"){ navigate("/json-formatter"); } else if(t.type==="b64text"){ navigate("/base64-encoder"); } else if(t.type==="urlenc"){ navigate("/url-encoder"); } else if(t.type==="diff"){ navigate("/text-difference"); } else if(t.type==="hashtag"){ navigate("/hashtag-generator"); } else if(t.type==="tts"){ navigate("/text-to-speech"); } else if(t.type==="dedupe"){ navigate("/duplicate-remover"); } else if(t.type==="slug"){ navigate("/slug-generator"); } else if(t.type==="qr"){ navigate("/qr-code-generator"); } else if(t.type==="passgen"){ navigate("/password-generator"); } else if(t.type==="uuid"){ navigate("/uuid-generator"); } else if(t.type==="colorpick"){ navigate("/color-picker"); } else if(t.type==="regex"){ navigate("/regex-tester"); } else if(t.type==="minify"){ navigate("/code-minifier"); } else if(t.type==="jwt"){ navigate("/jwt-decoder"); } else if(t.type==="htmlfmt"){ navigate("/html-formatter"); } else if(t.type==="cssfmt"){ navigate("/css-formatter"); } else if(t.type==="jsfmt"){ navigate("/js-formatter"); } else if(t.type==="md5"){ navigate("/md5-generator"); } else if(t.type==="sha256"){ navigate("/sha256-generator"); } else if(t.type==="ip"){ navigate("/ip-finder"); } else if(t.type==="bmi"){ navigate("/bmi-calculator"); } else if(t.type==="age"){ navigate("/age-calculator"); } else if(t.type==="currency"){ navigate("/currency-converter"); } else if(t.type==="percent"){ navigate("/percentage-calculator"); } else if(t.type==="emi"){ navigate("/loan-emi-calculator"); } else if(t.type==="discount"){ navigate("/discount-calculator"); } else if(t.type==="fuel"){ navigate("/fuel-cost-calculator"); } else if(t.type==="unit"){ navigate("/unit-converter"); } else if(t.type==="tip"){ navigate("/tip-calculator"); } else if(t.type==="datecalc"){ navigate("/date-calculator"); } else if(t.type==="timecalc"){ navigate("/time-calculator"); } else { setActiveTool(t); } }} style={{background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:16,cursor:'pointer'}}><div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}><div style={{width:40,height:40,borderRadius:10,background:`${t.color}14`,color:t.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{t.icon}</div><button onClick={e=>{e.stopPropagation(); setFav(p=>p.includes(t.name)?p.filter(x=>x!==t.name):[...p,t.name])}} style={{background:'transparent',border:0,cursor:'pointer',color:fav.includes(t.name)?'#f59e0b':'#cbd5e1'}}>{fav.includes(t.name)?'★':'☆'}</button></div><div style={{fontWeight:600,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b'}}>{getTitleForTool(t.type).split('-')[0].trim()}</div></div>))}
       </div>
       {activeTool && <ToolModal tool={activeTool} onClose={()=>setActiveTool(null)}/>}
     </div>
@@ -381,6 +406,38 @@ function Layout(){
       <Route path="/text-to-speech" element={<TextToSpeech />} />
       <Route path="/grammar-checker" element={<DuplicateRemover />} />
       <Route path="/duplicate-remover" element={<DuplicateRemover />} />
+      <Route path="/domain-name-generator" element={<SlugGenerator />} />
+      <Route path="/slug-generator" element={<SlugGenerator />} />
+      <Route path="/qr-code-generator" element={<QRGenerator />} />
+      <Route path="/password-generator" element={<PasswordGenerator />} />
+      <Route path="/utm-builder" element={<UUIDGenerator />} />
+      <Route path="/uuid-generator" element={<UUIDGenerator />} />
+      <Route path="/color-picker" element={<ColorPicker />} />
+      <Route path="/robots-txt-generator" element={<RegexTester />} />
+      <Route path="/regex-tester" element={<RegexTester />} />
+      <Route path="/binary-converter" element={<CodeMinifier />} />
+      <Route path="/code-minifier" element={<CodeMinifier />} />
+      <Route path="/md5-generator" element={<JWTDecoder />} />
+      <Route path="/jwt-decoder" element={<JWTDecoder />} />
+      <Route path="/meta-tag-generator" element={<HTMLFormatter />} />
+      <Route path="/html-formatter" element={<HTMLFormatter />} />
+      <Route path="/hex-to-rgb" element={<CSSFormatter />} />
+      <Route path="/css-formatter" element={<CSSFormatter />} />
+      <Route path="/js-formatter" element={<JSFormatter />} />
+      <Route path="/sha256-generator" element={<SHA256Generator />} />
+      <Route path="/ip-finder" element={<IPFinder />} />
+      <Route path="/bmi-calculator" element={<BMICalculator />} />
+      <Route path="/age-calculator" element={<AgeCalculator />} />
+      <Route path="/gst-calculator" element={<CurrencyConverter />} />
+      <Route path="/currency-converter" element={<CurrencyConverter />} />
+      <Route path="/percentage-calculator" element={<PercentageCalculator />} />
+      <Route path="/loan-emi-calculator" element={<EMICalculator />} />
+      <Route path="/discount-calculator" element={<DiscountCalculator />} />
+      <Route path="/fuel-cost-calculator" element={<FuelCostCalculator />} />
+      <Route path="/unit-converter" element={<UnitConverter />} />
+      <Route path="/tip-calculator" element={<TipCalculator />} />
+      <Route path="/date-calculator" element={<DateCalculator />} />
+      <Route path="/time-calculator" element={<TimeCalculator />} />
       <Route path="/about" element={<StaticPage title="About WanaLab - Wana Based Global Built - Nasir Khan - Wana, South Waziristan - 61 Tools" content={`About WanaLab.org - Wana Based, Global Built
 
 Founder: Nasir Khan from Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan.
@@ -494,4 +551,4 @@ Wana Based, Global Built - 61 Tools - Founder Nasir Khan - Wana, South Wazirista
 
 export default function App(){
   return (<BrowserRouter><Layout /></BrowserRouter>)
- }
+  }
