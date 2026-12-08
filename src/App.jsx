@@ -19,6 +19,15 @@ import BackgroundRemover from './pages/BackgroundRemover.jsx'
 import OCR from './pages/OCR.jsx'
 import CollageMaker from './pages/CollageMaker.jsx'
 import WordCounter from './pages/WordCounter.jsx'
+import CaseChanger from './pages/CaseChanger.jsx'
+import LoremGenerator from './pages/LoremGenerator.jsx'
+import JsonFormatter from './pages/JsonFormatter.jsx'
+import Base64Encoder from './pages/Base64Encoder.jsx'
+import UrlEncoder from './pages/UrlEncoder.jsx'
+import TextDifference from './pages/TextDifference.jsx'
+import HashtagGenerator from './pages/HashtagGenerator.jsx'
+import TextToSpeech from './pages/TextToSpeech.jsx'
+import DuplicateRemover from './pages/DuplicateRemover.jsx'
 
 const AFFILIATE = {
   aviasales_marker: 'YOUR_AVIASALES_MARKER',
@@ -316,7 +325,7 @@ function HomePage(){
         </div>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(190px, 1fr))',gap:14}}>
-        {filtered.map(t=>(<div key={t.name} onClick={()=>{ if(t.type==="translatetool"){ navigate("/translator"); } else if(t.type==="ytthumb"){ navigate("/youtube-thumbnail-downloader"); } else if(t.type==="weathertool"){ navigate("/weather"); } else if(t.type==="yttags"){ navigate("/youtube-tags"); } else if(t.type==="compressor"){ navigate("/image-compressor"); } else if(t.type==="resizer"){ navigate("/image-resizer"); } else if(t.type==="converter"){ navigate("/image-converter"); } else if(t.type==="rotator"){ navigate("/image-rotator"); } else if(t.type==="flipper"){ navigate("/image-flipper"); } else if(t.type==="filters"){ navigate("/image-filters"); } else if(t.type==="meme"){ navigate("/meme-generator"); } else if(t.type==="watermark"){ navigate("/watermark"); } else if(t.type==="bgremove"){ navigate("/background-remover"); } else if(t.type==="ocr"){ navigate("/image-to-text"); } else if(t.type==="collage"){ navigate("/collage-maker"); } else if(t.type==="wordcount"){ navigate("/word-counter"); } else { setActiveTool(t); } }} style={{background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:16,cursor:'pointer'}}><div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}><div style={{width:40,height:40,borderRadius:10,background:`${t.color}14`,color:t.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{t.icon}</div><button onClick={e=>{e.stopPropagation(); setFav(p=>p.includes(t.name)?p.filter(x=>x!==t.name):[...p,t.name])}} style={{background:'transparent',border:0,cursor:'pointer',color:fav.includes(t.name)?'#f59e0b':'#cbd5e1'}}>{fav.includes(t.name)?'★':'☆'}</button></div><div style={{fontWeight:600,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b'}}>{getTitleForTool(t.type).split('-')[0].trim()}</div></div>))}
+        {filtered.map(t=>(<div key={t.name} onClick={()=>{ if(t.type==="translatetool"){ navigate("/translator"); } else if(t.type==="ytthumb"){ navigate("/youtube-thumbnail-downloader"); } else if(t.type==="weathertool"){ navigate("/weather"); } else if(t.type==="yttags"){ navigate("/youtube-tags"); } else if(t.type==="compressor"){ navigate("/image-compressor"); } else if(t.type==="resizer"){ navigate("/image-resizer"); } else if(t.type==="converter"){ navigate("/image-converter"); } else if(t.type==="rotator"){ navigate("/image-rotator"); } else if(t.type==="flipper"){ navigate("/image-flipper"); } else if(t.type==="filters"){ navigate("/image-filters"); } else if(t.type==="meme"){ navigate("/meme-generator"); } else if(t.type==="watermark"){ navigate("/watermark"); } else if(t.type==="bgremove"){ navigate("/background-remover"); } else if(t.type==="ocr"){ navigate("/image-to-text"); } else if(t.type==="collage"){ navigate("/collage-maker"); } else if(t.type==="wordcount"){ navigate("/word-counter"); } else if(t.type==="case"){ navigate("/case-converter"); } else if(t.type==="lorem"){ navigate("/lorem-ipsum"); } else if(t.type==="jsonfmt"){ navigate("/json-formatter"); } else if(t.type==="b64text"){ navigate("/base64-encoder"); } else if(t.type==="urlenc"){ navigate("/url-encoder"); } else if(t.type==="diff"){ navigate("/text-difference"); } else if(t.type==="hashtag"){ navigate("/hashtag-generator"); } else if(t.type==="tts"){ navigate("/text-to-speech"); } else if(t.type==="dedupe"){ navigate("/duplicate-remover"); } else { setActiveTool(t); } }} style={{background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:16,cursor:'pointer'}}><div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}><div style={{width:40,height:40,borderRadius:10,background:`${t.color}14`,color:t.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{t.icon}</div><button onClick={e=>{e.stopPropagation(); setFav(p=>p.includes(t.name)?p.filter(x=>x!==t.name):[...p,t.name])}} style={{background:'transparent',border:0,cursor:'pointer',color:fav.includes(t.name)?'#f59e0b':'#cbd5e1'}}>{fav.includes(t.name)?'★':'☆'}</button></div><div style={{fontWeight:600,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b'}}>{getTitleForTool(t.type).split('-')[0].trim()}</div></div>))}
       </div>
       {activeTool && <ToolModal tool={activeTool} onClose={()=>setActiveTool(null)}/>}
     </div>
@@ -359,6 +368,19 @@ function Layout(){
       <Route path="/collage-maker" element={<CollageMaker />} />
       <Route path="/business-name-generator" element={<CollageMaker />} />
       <Route path="/word-counter" element={<WordCounter />} />
+      <Route path="/case-converter" element={<CaseChanger />} />
+      <Route path="/lorem-ipsum" element={<LoremGenerator />} />
+      <Route path="/hex-converter" element={<JsonFormatter />} />
+      <Route path="/json-formatter" element={<JsonFormatter />} />
+      <Route path="/base64-encoder" element={<Base64Encoder />} />
+      <Route path="/url-encoder" element={<UrlEncoder />} />
+      <Route path="/paraphrasing-tool" element={<TextDifference />} />
+      <Route path="/text-difference" element={<TextDifference />} />
+      <Route path="/hashtag-generator" element={<HashtagGenerator />} />
+      <Route path="/caption-generator" element={<TextToSpeech />} />
+      <Route path="/text-to-speech" element={<TextToSpeech />} />
+      <Route path="/grammar-checker" element={<DuplicateRemover />} />
+      <Route path="/duplicate-remover" element={<DuplicateRemover />} />
       <Route path="/about" element={<StaticPage title="About WanaLab - Wana Based Global Built - Nasir Khan - Wana, South Waziristan - 61 Tools" content={`About WanaLab.org - Wana Based, Global Built
 
 Founder: Nasir Khan from Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan.
