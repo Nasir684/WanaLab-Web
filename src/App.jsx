@@ -1,8 +1,9 @@
 // WanaLab v6.8 FINAL - AdSense APPROVED + Auto-Rotating + Floating + toolTitles.js + 64 Tools
 // Founder Nasir Khan - Wana, South Waziristan - Nov 6 2026 - SEO + AdSense LOCKED
 import { useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom'
 import { toolTitles } from './utils/toolTitles.js'
+import Translator from './pages/Translator.jsx'
 
 const AFFILIATE = {
   aviasales_marker: 'YOUR_AVIASALES_MARKER',
@@ -114,7 +115,7 @@ function getDescForTool(type){
 }
 
 const TOOLS = [
-{cat:"Featured", name:"Translator Urdu Pashto", type:"translatetool", desc:"Real Urdu اردو Pashto پښتو", icon:"🌐", color:"#8b5cf6"},
+{cat:"Featured", name:"Universal Translator", type:"translatetool", desc:"100+ languages • Auto-detect • Voice", icon:"🌐", color:"#8b5cf6"},
 {cat:"Featured", name:"YouTube Thumbnail Downloader", type:"ytthumb", desc:"HD thumbnail download", icon:"▶️", color:"#ef4444"},
 {cat:"Featured", name:"Weather Checker", type:"weathertool", desc:"Live weather forecast", icon:"🌤️", color:"#0ea5e9"},
 {cat:"Featured", name:"YouTube Tags Extractor", type:"yttags", desc:"Title, tags & SEO", icon:"🏷️", color:"#ef4444"},
@@ -273,6 +274,7 @@ function ToolModal({tool,onClose}){
 
 function HomePage(){
   const geo = useGeo()
+  const navigate = useNavigate()
   const [cat,setCat]=useState('All'); const [q,setQ]=useState(''); const [activeTool,setActiveTool]=useState(null)
   const [fav,setFav]=useState(()=>JSON.parse(localStorage.getItem('fav')||'[]')); 
   useEffect(()=>{localStorage.setItem('fav',JSON.stringify(fav))},[fav])
@@ -288,7 +290,7 @@ function HomePage(){
         </div>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(190px, 1fr))',gap:14}}>
-        {filtered.map(t=>(<div key={t.name} onClick={()=>setActiveTool(t)} style={{background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:16,cursor:'pointer'}}><div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}><div style={{width:40,height:40,borderRadius:10,background:`${t.color}14`,color:t.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{t.icon}</div><button onClick={e=>{e.stopPropagation(); setFav(p=>p.includes(t.name)?p.filter(x=>x!==t.name):[...p,t.name])}} style={{background:'transparent',border:0,cursor:'pointer',color:fav.includes(t.name)?'#f59e0b':'#cbd5e1'}}>{fav.includes(t.name)?'★':'☆'}</button></div><div style={{fontWeight:600,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b'}}>{getTitleForTool(t.type).split('-')[0].trim()}</div></div>))}
+        {filtered.map(t=>(<div key={t.name} onClick={()=>{ if(t.type==="translatetool"){ navigate("/translator"); } else { setActiveTool(t); } }} style={{background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:16,cursor:'pointer'}}><div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}><div style={{width:40,height:40,borderRadius:10,background:`${t.color}14`,color:t.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{t.icon}</div><button onClick={e=>{e.stopPropagation(); setFav(p=>p.includes(t.name)?p.filter(x=>x!==t.name):[...p,t.name])}} style={{background:'transparent',border:0,cursor:'pointer',color:fav.includes(t.name)?'#f59e0b':'#cbd5e1'}}>{fav.includes(t.name)?'★':'☆'}</button></div><div style={{fontWeight:600,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b'}}>{getTitleForTool(t.type).split('-')[0].trim()}</div></div>))}
       </div>
       {activeTool && <ToolModal tool={activeTool} onClose={()=>setActiveTool(null)}/>}
     </div>
@@ -307,6 +309,8 @@ function Layout(){
     </header>
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path="/translator" element={<Translator />} />
+      <Route path="/translator-urdu-pashto" element={<Translator />} />
       <Route path="/about" element={<StaticPage title="About WanaLab - Wana Based Global Built - Nasir Khan - Wana, South Waziristan - 64 Tools" content={`About WanaLab.org - Wana Based, Global Built
 
 Founder: Nasir Khan from Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan.
@@ -444,4 +448,4 @@ Wana Based, Global Built - 64 Tools - Founder Nasir Khan - Wana, South Wazirista
 
 export default function App(){
   return (<BrowserRouter><Layout /></BrowserRouter>)
-  }
+                               }
