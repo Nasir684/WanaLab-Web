@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-do
 import { toolTitles } from './utils/toolTitles.js'
 import Translator from './pages/Translator.jsx'
 import YoutubeThumbnail from './pages/YoutubeThumbnail.jsx'
+import Weather from './pages/Weather.jsx'
 
 const AFFILIATE = {
   aviasales_marker: 'YOUR_AVIASALES_MARKER',
@@ -45,7 +46,7 @@ function useGeo(){
 const TYPE_TO_SLUG = {
   "translatetool": "translator-urdu-pashto",
   "ytthumb": "youtube-thumbnail-downloader",
-  "weathertool": "bmi-calculator",
+  "weathertool": "weather-checker",
   "yttags": "hashtag-generator",
   "compressor": "image-compressor",
   "resizer": "image-resizer",
@@ -118,7 +119,7 @@ function getDescForTool(type){
 const TOOLS = [
 {cat:"Featured", name:"Universal Translator", type:"translatetool", desc:"100+ languages • Auto-detect • Voice", icon:"🌐", color:"#8b5cf6"},
 {cat:"Featured", name:"YouTube Thumbnail Downloader", type:"ytthumb", desc:"HD 1080p • All sizes • Download", icon:"▶️", color:"#ef4444"},
-{cat:"Featured", name:"Weather Checker", type:"weathertool", desc:"Live weather forecast", icon:"🌤️", color:"#0ea5e9"},
+{cat:"Featured", name:"Weather Checker", type:"weathertool", desc:"Live weather • 7-day forecast", icon:"🌤️", color:"#0ea5e9"},
 {cat:"Featured", name:"YouTube Tags Extractor", type:"yttags", desc:"Title, tags & SEO", icon:"🏷️", color:"#ef4444"},
 {cat:"Image", name:"Image Compressor", type:"compressor", desc:"Reduce size with quality", icon:"🗜️", color:"#f59e0b"},
 {cat:"Image", name:"Image Resizer", type:"resizer", desc:"Resize to custom WxH", icon:"📐", color:"#f59e0b"},
@@ -291,7 +292,7 @@ function HomePage(){
         </div>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(190px, 1fr))',gap:14}}>
-        {filtered.map(t=>(<div key={t.name} onClick={()=>{ if(t.type==="translatetool"){ navigate("/translator"); } else if(t.type==="ytthumb"){ navigate("/youtube-thumbnail-downloader"); } else { setActiveTool(t); } }} style={{background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:16,cursor:'pointer'}}><div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}><div style={{width:40,height:40,borderRadius:10,background:`${t.color}14`,color:t.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{t.icon}</div><button onClick={e=>{e.stopPropagation(); setFav(p=>p.includes(t.name)?p.filter(x=>x!==t.name):[...p,t.name])}} style={{background:'transparent',border:0,cursor:'pointer',color:fav.includes(t.name)?'#f59e0b':'#cbd5e1'}}>{fav.includes(t.name)?'★':'☆'}</button></div><div style={{fontWeight:600,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b'}}>{getTitleForTool(t.type).split('-')[0].trim()}</div></div>))}
+        {filtered.map(t=>(<div key={t.name} onClick={()=>{ if(t.type==="translatetool"){ navigate("/translator"); } else if(t.type==="ytthumb"){ navigate("/youtube-thumbnail-downloader"); } else if(t.type==="weathertool"){ navigate("/weather"); } else { setActiveTool(t); } }} style={{background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:16,cursor:'pointer'}}><div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}><div style={{width:40,height:40,borderRadius:10,background:`${t.color}14`,color:t.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{t.icon}</div><button onClick={e=>{e.stopPropagation(); setFav(p=>p.includes(t.name)?p.filter(x=>x!==t.name):[...p,t.name])}} style={{background:'transparent',border:0,cursor:'pointer',color:fav.includes(t.name)?'#f59e0b':'#cbd5e1'}}>{fav.includes(t.name)?'★':'☆'}</button></div><div style={{fontWeight:600,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b'}}>{getTitleForTool(t.type).split('-')[0].trim()}</div></div>))}
       </div>
       {activeTool && <ToolModal tool={activeTool} onClose={()=>setActiveTool(null)}/>}
     </div>
@@ -313,6 +314,8 @@ function Layout(){
       <Route path="/translator" element={<Translator />} />
       <Route path="/translator-urdu-pashto" element={<Translator />} />
       <Route path="/youtube-thumbnail-downloader" element={<YoutubeThumbnail />} />
+      <Route path="/weather" element={<Weather />} />
+      <Route path="/weather-checker" element={<Weather />} />
       <Route path="/about" element={<StaticPage title="About WanaLab - Wana Based Global Built - Nasir Khan - Wana, South Waziristan - 64 Tools" content={`About WanaLab.org - Wana Based, Global Built
 
 Founder: Nasir Khan from Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan.
@@ -442,7 +445,7 @@ Wana Based, Global Built - 64 Tools - Founder Nasir Khan - Wana, South Wazirista
     </Routes>
     <FloatingAffiliateButton />
     <footer style={{textAlign:'center', padding:'24px', fontSize:12, color:'#94a3b8', borderTop:'1px solid #f1f5f9', marginTop:40}}>
-      © 2026 WanaLab • Wana, South Waziristan • 64 tools • Founder Nasir Khan • <Link to="/about" style={{color:'#94a3b8'}}>About</Link> • <Link to="/privacy" style={{color:'#94a3b8'}}>Privacy</Link> • <Link to="/terms" style={{color:'#94a3b8'}}>Terms</Link> • <Link to="/contact" style={{color:'#94a3b8'}}>Contact</Link> • nasir@wanalab.org
+      © 2026 WanaLab • Wana, South Waziristan • {TOOLS.length} tools • Founder Nasir Khan • <Link to="/about" style={{color:'#94a3b8'}}>About</Link> • <Link to="/privacy" style={{color:'#94a3b8'}}>Privacy</Link> • <Link to="/terms" style={{color:'#94a3b8'}}>Terms</Link> • <Link to="/contact" style={{color:'#94a3b8'}}>Contact</Link> • nasir@wanalab.org
     </footer>
     </div>
   )
@@ -450,4 +453,4 @@ Wana Based, Global Built - 64 Tools - Founder Nasir Khan - Wana, South Wazirista
 
 export default function App(){
   return (<BrowserRouter><Layout /></BrowserRouter>)
-  }
+                   }
