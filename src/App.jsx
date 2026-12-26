@@ -1,4 +1,4 @@
-// WanaLab v7.2 - 61 Tools - Founder Nasir Khan, Wana
+// WanaLab v7.3 - 61 Tools - Founder Nasir Khan, Wana
 import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom'
 import Translator from './pages/Translator.jsx'
@@ -61,6 +61,7 @@ import HashtagAnalyzer from './pages/HashtagAnalyzer.jsx'
 import YoutubeTitleGenerator from './pages/YoutubeTitleGenerator.jsx'
 import BioGenerator from './pages/BioGenerator.jsx'
 
+const LOGO='/Icon-512.png'
 const getAliLink=()=>'https://www.aliexpress.com'
 const getAviaLink=(f,t)=>`https://www.aviasales.com/search/${f}${t}`
 const getBookingLink=c=>`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(c)}`
@@ -146,7 +147,7 @@ const TOOLS=[
 
 function StaticPage({title,content}){
   useEffect(()=>{document.title=title+" - WanaLab.org"},[title])
-  return <div style={{maxWidth:800,margin:'0 auto',padding:'32px 20px'}}><h1 style={{fontSize:28}}>{title}</h1><div style={{marginTop:16,background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:20,fontSize:14,lineHeight:1.7,whiteSpace:'pre-wrap'}}>{content}</div><Link to="/" style={{display:'inline-block',marginTop:16,color:'#6366f1'}}>← Back to Home</Link></div>
+  return <div style={{maxWidth:800,margin:'0 auto',padding:'32px 20px'}}><h1 style={{fontSize:28}}>{title}</h1><div style={{marginTop:16,background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:20,fontSize:14,lineHeight:1.7,whiteSpace:'pre-wrap'}}>{content}</div><Link to="/" style={{display:'inline-block',marginTop:16,color:'#0284c7'}}>← Back to Home</Link></div>
 }
 
 function TopAffiliateBar(){
@@ -158,7 +159,7 @@ function TopAffiliateBar(){
     {icon:'🔥',label:'AliExpress 70% OFF',link:getAliLink(),bg:'#ff4747',color:'#fff'}]
   useEffect(()=>{const t=setInterval(()=>setIndex(i=>(i+1)%4),4000);return()=>clearInterval(t)},[])
   const c=deals[index]
-  return <div style={{background:'#0f172a',color:'#fff',fontSize:12}}><div style={{display:'flex',alignItems:'center',maxWidth:1200,margin:'0 auto'}}><div style={{padding:'8px 10px',background:'#1e293b',fontSize:11}}>📍 {geo.loading?'...':geo.city}</div><a href={c.link} target="_blank" rel="noopener noreferrer" style={{flex:1,display:'flex',justifyContent:'center',gap:8,padding:8,background:c.bg,color:c.color,textDecoration:'none',fontWeight:700}}><span>{c.icon}</span><span>{c.label}</span></a></div></div>
+  return <div style={{background:'#0f172a',color:'#fff',fontSize:12}}><div style={{display:'flex',alignItems:'center',maxWidth:1200,margin:'0 auto'}}><a href={c.link} target="_blank" rel="noopener noreferrer" style={{flex:1,display:'flex',justifyContent:'center',gap:8,padding:8,background:c.bg,color:c.color,textDecoration:'none',fontWeight:700}}><span>{c.icon}</span><span>{c.label}</span></a></div></div>
 }
 
 function FloatingAffiliateButton(){
@@ -186,7 +187,7 @@ function FloatingAffiliateButton(){
 function ToolModal({tool,onClose}){
   const geo=useGeo();const [a,setA]=useState('');const [out,setOut]=useState('')
   const [coin,setCoin]=useState('🪙');const [flips,setFlips]=useState(0);const [heads,setHeads]=useState(0)
-  useEffect(()=>{document.title=tool.name+" - WanaLab.org";return()=>{document.title="WanaLab.org - Wana Based, Global Built - 61 Tools"}},[tool])
+  useEffect(()=>{document.title=tool.name+" - WanaLab.org";return()=>{document.title="WanaLab Tools - 61 Free Tools"}},[tool])
   const flip=()=>{const h=Math.random()<.5;setCoin(h?'👑':'🪙');setOut(h?'Heads':'Tails');setFlips(f=>f+1);if(h)setHeads(x=>x+1)}
   const run=()=>{
     const p=a.trim().split(/[-, ]+/).map(Number);const lo=isNaN(p[0])?1:p[0],hi=isNaN(p[1])?100:p[1]
@@ -214,25 +215,29 @@ function ToolModal({tool,onClose}){
 }
 
 function HomePage(){
-  const geo=useGeo();const navigate=useNavigate()
+  const navigate=useNavigate()
   const [cat,setCat]=useState('All');const [q,setQ]=useState('');const [active,setActive]=useState(null)
   const [fav,setFav]=useState(()=>{try{return JSON.parse(localStorage.getItem('fav')||'[]')}catch{return[]}})
   useEffect(()=>{localStorage.setItem('fav',JSON.stringify(fav))},[fav])
-  const filtered=TOOLS.filter(t=>(cat==='All'||(cat==='Favorites'&&fav.includes(t.name))||t.cat===cat)&&(!q||t.name.toLowerCase().includes(q.toLowerCase())))
-  return <div style={{maxWidth:1200,margin:'0 auto',padding:'24px 14px'}}>
-    <div style={{textAlign:'center',maxWidth:700,margin:'0 auto 24px'}}>
-      <img src="/icon-512.png" alt="WanaLab" style={{width:84,height:84,borderRadius:999,objectFit:'cover'}}/>
-      <h1 style={{fontSize:32,lineHeight:1.15}}>Wana Based. Global Built.<br/>61 tools {geo.loading?'':`for ${geo.city}`}</h1>
-      <p style={{color:'#64748b'}}>Built in Wana, South Waziristan • Universal Translator from {geo.city}</p>
-      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search 61 tools..." style={{width:'100%',maxWidth:480,padding:'14px 20px',borderRadius:999,border:'1px solid #e2e8f0',boxSizing:'border-box'}}/>
-      <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap',marginTop:16}}>
-        {['All','Featured','Image','Text','Dev','Daily','PDF','Social','Favorites'].map(c=><button key={c} onClick={()=>setCat(c)} style={{padding:'6px 14px',borderRadius:999,border:'1px solid #e2e8f0',background:cat===c?'#0f172a':'#fff',color:cat===c?'#fff':'#475569',cursor:'pointer'}}>{c}</button>)}
+  const filtered=[...TOOLS].sort((a,b)=>a.name.localeCompare(b.name)).filter(t=>(cat==='All'||(cat==='Favorites'&&fav.includes(t.name))||t.cat===cat)&&(!q||t.name.toLowerCase().includes(q.toLowerCase())||t.desc.toLowerCase().includes(q.toLowerCase())))
+  return <div style={{maxWidth:1200,margin:'0 auto',padding:'28px 14px'}}>
+    <div style={{textAlign:'center',maxWidth:700,margin:'0 auto 26px'}}>
+      <img src={LOGO} alt="WanaLab" style={{width:72,height:72,borderRadius:999,objectFit:'cover'}}/>
+      <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:10,flexWrap:'wrap',marginTop:10}}>
+        <h1 style={{margin:0,fontSize:44,fontWeight:900,letterSpacing:-1,lineHeight:1}}>Wana<span style={{color:'#0284c7'}}>Lab</span></h1>
+        <span style={{background:'#0284c7',color:'#fff',fontSize:12,fontWeight:800,letterSpacing:2,padding:'5px 9px',borderRadius:999}}>TOOLS</span>
       </div>
+      <p style={{color:'#64748b',margin:'10px 0 18px',fontSize:15}}>61 free tools. No signup.</p>
+      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="🔍  Search 61 tools..." style={{width:'100%',maxWidth:520,padding:'15px 20px',borderRadius:999,border:'1px solid #e2e8f0',boxSizing:'border-box',fontSize:15,boxShadow:'0 8px 30px rgba(15,23,42,.06)',outline:'none'}}/>
+      <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap',marginTop:16}}>
+        {['All','Featured','Image','Text','Dev','Daily','PDF','Social','Favorites'].map(c=><button key={c} onClick={()=>setCat(c)} style={{padding:'7px 14px',borderRadius:999,border:'1px solid #e2e8f0',background:cat===c?'#0f172a':'#fff',color:cat===c?'#fff':'#475569',cursor:'pointer',fontWeight:600}}>{c}</button>)}
+      </div>
+      <div style={{marginTop:16,fontSize:12,color:'#94a3b8',fontWeight:600}}>Free &nbsp;•&nbsp; No signup &nbsp;•&nbsp; Works on mobile &nbsp;•&nbsp; Private</div>
     </div>
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(150px,1fr))',gap:10}}>
-      {filtered.map(t=><div key={t.name} onClick={()=>t.path?navigate(t.path):setActive(t)} style={{background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:16,cursor:'pointer'}}>
-        <div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}><div style={{width:40,height:40,borderRadius:10,background:`${t.color}14`,color:t.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{t.icon}</div><button onClick={e=>{e.stopPropagation();setFav(p=>p.includes(t.name)?p.filter(x=>x!==t.name):[...p,t.name])}} style={{background:'transparent',border:0,color:fav.includes(t.name)?'#f59e0b':'#cbd5e1'}}>{fav.includes(t.name)?'★':'☆'}</button></div>
-        <div style={{fontWeight:600,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b'}}>{t.desc}</div>
+      {filtered.map(t=><div key={t.name} onClick={()=>t.path?navigate(t.path):setActive(t)} style={{background:'#fff',border:'1px solid #eef2f7',borderRadius:16,padding:16,cursor:'pointer',boxShadow:'0 2px 10px rgba(15,23,42,.03)'}}>
+        <div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}><div style={{width:40,height:40,borderRadius:10,background:'#e0f2fe',color:'#0284c7',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{t.icon}</div><button onClick={e=>{e.stopPropagation();setFav(p=>p.includes(t.name)?p.filter(x=>x!==t.name):[...p,t.name])}} style={{background:'transparent',border:0,color:fav.includes(t.name)?'#f59e0b':'#cbd5e1'}}>{fav.includes(t.name)?'★':'☆'}</button></div>
+        <div style={{fontWeight:700,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b',lineHeight:1.4}}>{t.desc}</div>
       </div>)}
     </div>
     {filtered.length===0&&<div style={{textAlign:'center',padding:40,color:'#94a3b8'}}>No tool found. Try another search.</div>}
@@ -243,9 +248,9 @@ function HomePage(){
 function Layout(){
   return <div style={{fontFamily:'Inter,system-ui,sans-serif',background:'#fcfcfd',minHeight:'100vh',color:'#0f172a'}}>
     <TopAffiliateBar/>
-    <header style={{position:'sticky',top:0,zIndex:20,background:'rgba(255,255,255,.85)',backdropFilter:'blur(12px)',borderBottom:'1px solid #f1f5f9'}}>
+    <header style={{position:'sticky',top:0,zIndex:20,background:'rgba(255,255,255,.88)',backdropFilter:'blur(12px)',borderBottom:'1px solid #f1f5f9'}}>
       <div style={{maxWidth:1200,margin:'0 auto',padding:'10px 16px',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-        <Link to="/" style={{display:'flex',gap:10,alignItems:'center',textDecoration:'none',color:'#0f172a'}}><img src="/icon-512.png" alt="WanaLab" style={{width:40,height:40,borderRadius:999,objectFit:'cover'}}/><div><div style={{fontWeight:700}}>WanaLab</div><div style={{fontSize:11,color:'#64748b'}}>Wana Based • {TOOLS.length} tools</div></div></Link>
+        <Link to="/" style={{display:'flex',gap:10,alignItems:'center',textDecoration:'none',color:'#0f172a'}}><img src={LOGO} alt="WanaLab" style={{width:40,height:40,borderRadius:999,objectFit:'cover'}}/><div style={{fontWeight:800,fontSize:17}}>Wana<span style={{color:'#0284c7'}}>Lab</span> <span style={{fontSize:10,letterSpacing:1.5,color:'#64748b'}}>TOOLS</span></div></Link>
         <div style={{display:'flex',gap:8}}><Link to="/about" style={{padding:'8px 14px',borderRadius:999,border:'1px solid #e2e8f0',background:'#fff',fontSize:13,textDecoration:'none',color:'#0f172a'}}>About</Link><Link to="/contact" style={{padding:'8px 14px',borderRadius:999,background:'#0f172a',color:'#fff',fontSize:13,textDecoration:'none'}}>Contact</Link></div>
       </div>
     </header>
@@ -284,16 +289,17 @@ function Layout(){
       <Route path="/pdf-to-image" element={<PDFToImage/>}/><Route path="/instagram-dp-downloader" element={<InstagramDP/>}/>
       <Route path="/hashtag-analyzer" element={<HashtagAnalyzer/>}/><Route path="/youtube-title-generator" element={<YoutubeTitleGenerator/>}/>
       <Route path="/bio-generator" element={<BioGenerator/>}/>
-      <Route path="/about" element={<StaticPage title="About WanaLab" content={"About WanaLab.org - Wana Based, Global Built\n\nFounder: Nasir Khan from Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan.\n\nMission: 61 free browser-based tools for researchers, freelancers and creators. No upload, private processing where possible.\n\nContact: nasir@wanalab.org"}/>}/>
+      <Route path="/about" element={<StaticPage title="About WanaLab" content={"About WanaLab.org\n\nFounder: Nasir Khan from Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan.\n\nMission: 61 free browser-based tools for researchers, freelancers and creators. No upload, private processing where possible.\n\nContact: nasir@wanalab.org"}/>}/>
       <Route path="/privacy" element={<StaticPage title="Privacy Policy" content={"Privacy Policy - WanaLab.org - Founder Nasir Khan, Wana, South Waziristan\n\nMost tools process files in your browser. We do not sell personal data.\n\nGoogle AdSense: We use Google AdSense ads. Google may use cookies to serve ads. Opt out: https://www.google.com/settings/ads\n\nAffiliate links: Amazon, Booking.com, Aviasales and AliExpress links may earn commission at no extra cost to you.\n\nLocal storage: Favorites and approximate city are saved in your browser.\n\nContact: nasir@wanalab.org"}/>}/>
       <Route path="/terms" element={<StaticPage title="Terms of Service" content={"Terms - WanaLab.org\n\n61 tools are free and provided as-is. Calculators are for information only, not professional advice. Do not use tools for illegal content or abuse.\n\nContact: nasir@wanalab.org - Wana, South Waziristan, Pakistan."}/>}/>
       <Route path="/contact" element={<StaticPage title="Contact" content={"Contact WanaLab.org\n\nFounder: Nasir Khan\nLocation: Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan\nEmail: nasir@wanalab.org\nWebsite: https://wanalab.org\n\nTool requests, bug reports and partnerships: email with screenshot and tool name. Response 24-48 hours."}/>}/>
       <Route path="*" element={<StaticPage title="Page Not Found" content={"This page does not exist.\n\nGo back to home and choose a tool."}/>}/>
     </Routes>
     <FloatingAffiliateButton/>
-    <footer style={{textAlign:'center',padding:24,fontSize:12,color:'#94a3b8',borderTop:'1px solid #f1f5f9',marginTop:40}}>
-      <img src="/icon-512.png" alt="WanaLab" style={{width:44,height:44,borderRadius:999,objectFit:'cover'}}/><br/>
-      © 2026 WanaLab • Wana, South Waziristan • {TOOLS.length} tools • Founder Nasir Khan • <Link to="/about">About</Link> • <Link to="/privacy">Privacy</Link> • <Link to="/terms">Terms</Link> • <Link to="/contact">Contact</Link> • nasir@wanalab.org
+    <footer style={{textAlign:'center',padding:24,fontSize:12,color:'#94a3b8',borderTop:'1px solid #f1f5f9',marginTop:40,lineHeight:1.8}}>
+      <img src={LOGO} alt="WanaLab" style={{width:44,height:44,borderRadius:999,objectFit:'cover'}}/><br/>
+      © 2026 WanaLab Tools • {TOOLS.length} tools • Founder Nasir Khan, Wana<br/>
+      <Link to="/about">About</Link> • <Link to="/privacy">Privacy</Link> • <Link to="/terms">Terms</Link> • <Link to="/contact">Contact</Link> • nasir@wanalab.org
     </footer>
   </div>
 }
