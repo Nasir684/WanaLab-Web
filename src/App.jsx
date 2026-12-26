@@ -1,4 +1,4 @@
-// WanaLab v6.9 - 61 Tools - Founder Nasir Khan, Wana
+// WanaLab v7.0 - 61 Tools - Founder Nasir Khan, Wana
 import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom'
 import Translator from './pages/Translator.jsx'
@@ -153,7 +153,7 @@ function TopAffiliateBar(){
 }
 
 function FloatingAffiliateButton(){
-  const geo=useGeo();const [show,setShow]=useState(true);const [i,setI]=useState(0);const [min,setMin]=useState(false)
+  const geo=useGeo();const [show,setShow]=useState(true);const [i,setI]=useState(0);const [min,setMin]=useState(true)
   const deals=[
     {icon:'✈️',title:`${geo.from}→Dubai $149`,sub:'Cheapest Flight',link:getAviaLink(geo.from,'DXB'),bg:'linear-gradient(135deg,#0f172a,#1e293b)'},
     {icon:'🏨',title:`${geo.city} Hotels`,sub:'-20% Booking.com',link:getBookingLink(geo.city),bg:'linear-gradient(135deg,#003580,#0052cc)'},
@@ -162,7 +162,7 @@ function FloatingAffiliateButton(){
   useEffect(()=>{const t=setInterval(()=>setI(x=>(x+1)%4),5000);return()=>clearInterval(t)},[])
   if(!show)return null
   const d=deals[i]
-  return <div style={{position:'fixed',bottom:min?12:20,right:min?12:20,zIndex:50}}>
+  return <div style={{position:'fixed',bottom:12,right:12,zIndex:50}}>
     {min?<button onClick={()=>setMin(false)} style={{width:56,height:56,borderRadius:999,border:0,background:d.bg,color:'#fff',fontSize:24,cursor:'pointer'}}>{d.icon}</button>
     :<div style={{width:280,borderRadius:16,background:'#fff',boxShadow:'0 12px 40px rgba(0,0,0,.2)',overflow:'hidden',border:'1px solid #f1f5f9'}}>
       <div style={{background:d.bg,padding:'12px 14px',display:'flex',justifyContent:'space-between',color:'#fff'}}>
@@ -176,26 +176,35 @@ function FloatingAffiliateButton(){
 
 function ToolModal({tool,onClose}){
   const geo=useGeo();const [a,setA]=useState('');const [out,setOut]=useState('')
+  const [coin,setCoin]=useState('🪙');const [flips,setFlips]=useState(0);const [heads,setHeads]=useState(0)
   useEffect(()=>{document.title=tool.name+" - WanaLab.org";return()=>{document.title="WanaLab.org - Wana Based, Global Built - 61 Tools"}},[tool])
+  const flip=()=>{const h=Math.random()<.5;setCoin(h?'👑':'🪙');setOut(h?'Heads':'Tails');setFlips(f=>f+1);if(h)setHeads(x=>x+1)}
   const run=()=>{
     const t=tool.type,v=a.trim()
-    if(t==='coinflip')return setOut(Math.random()<.5?'🪙 Heads':'🪙 Tails')
-    if(t==='random'){const p=v.split(/[-, ]+/).map(Number);const lo=isNaN(p[0])?1:p[0],hi=isNaN(p[1])?100:p[1];return setOut(`🎲 ${Math.floor(Math.random()*(hi-lo+1))+lo}\nRange: ${lo} to ${hi}`)}
+    if(t==='random'){const p=v.split(/[-, ]+/).map(Number);const lo=isNaN(p[0])?1:p[0],hi=isNaN(p[1])?100:p[1];const min=Math.min(lo,hi),max=Math.max(lo,hi);return setOut(`🎲 ${Math.floor(Math.random()*(max-min+1))+min}\nRange: ${min} to ${max}`)}
     if(t==='yttitle'){const k=v||'My Video';return setOut([`How to ${k} (Step by Step)`,`${k} - Nobody Tells You This!`,`I Tried ${k} for 30 Days`,`${k} in 5 Minutes - Beginner Guide`,`Stop Doing ${k} Wrong!`,`${k}: Complete Guide 2026`].join('\n'))}
     if(t==='bio'){const k=v||'Creator';return setOut([`✨ ${k} | Wana Based, Global Built`,`🚀 ${k}\n📍 Pakistan\n💡 Creating daily`,`${k} • Dream • Build • Repeat ✨`].join('\n\n'))}
     if(t==='hashtaganalyze'){const tags=v.match(/#\w+/g)||[];return setOut(tags.length?`Total: ${tags.length}\nUnique: ${new Set(tags.map(x=>x.toLowerCase())).size}\n${tags.join(' ')}\n\nTip: 5-15 relevant hashtags work best.`:'Paste caption with #hashtags first.')}
-    setOut(tool.name+' - file tool, next step.')
   }
-  const ph=tool.type==='random'?'Example: 1-100':tool.type==='coinflip'?'Tap Run to flip':tool.type==='yttitle'?'Enter video topic':tool.type==='bio'?'Enter name / profession':'Enter text...'
+  const isCoin=tool.type==='coinflip'
+  const comingSoon=['pdfmerge','pdfsplit','pdfcompress','img2pdf','pdf2img','instadp'].includes(tool.type)
+  const ph=tool.type==='random'?'Example: 1-100':tool.type==='yttitle'?'Enter video topic':tool.type==='bio'?'Enter name / profession':'Enter text...'
   return <div onClick={onClose} style={{position:'fixed',inset:0,background:'rgba(15,23,42,.6)',backdropFilter:'blur(8px)',zIndex:100,display:'flex',justifyContent:'center',alignItems:'center',padding:16}}>
-    <div onClick={e=>e.stopPropagation()} style={{background:'#fff',borderRadius:24,padding:24,width:'100%',maxWidth:560,maxHeight:'90vh',overflow:'auto'}}>
+    <div onClick={e=>e.stopPropagation()} style={{background:'#fff',borderRadius:24,padding:24,width:'100%',maxWidth:560,maxHeight:'90vh',overflow:'auto',boxSizing:'border-box'}}>
       <div style={{display:'flex',justifyContent:'space-between',marginBottom:20}}>
         <div style={{display:'flex',gap:12}}><div style={{width:48,height:48,borderRadius:12,background:tool.color,display:'flex',justifyContent:'center',alignItems:'center',fontSize:22}}>{tool.icon}</div><div><h3 style={{margin:0,fontSize:18}}>{tool.name}</h3><p style={{margin:0,fontSize:13,color:'#64748b'}}>{tool.desc}</p></div></div>
         <button onClick={onClose} style={{width:32,height:32,borderRadius:999,border:'1px solid #e2e8f0',background:'#fff'}}>✕</button>
       </div>
-      <textarea value={a} onChange={e=>setA(e.target.value)} placeholder={ph} style={{width:'100%',minHeight:100,padding:16,borderRadius:12,border:'1px solid #e2e8f0',background:'#f8fafc',boxSizing:'border-box'}}/>
-      <button onClick={run} style={{marginTop:16,width:'100%',padding:14,background:'#0f172a',color:'#fff',borderRadius:12,border:0,fontWeight:600}}>Run {tool.name}</button>
-      {out&&<div style={{marginTop:16,padding:16,background:'#f8fafc',borderRadius:16,border:'1px solid #e2e8f0',whiteSpace:'pre-wrap',fontSize:14}}>{out}</div>}
+      {isCoin?<>
+        <div style={{textAlign:'center',padding:'12px 0'}}><div style={{fontSize:96,lineHeight:1}}>{coin}</div><div style={{fontSize:28,fontWeight:800,marginTop:12}}>{out||'Heads or Tails?'}</div>{flips>0&&<div style={{fontSize:13,color:'#64748b',marginTop:6}}>Flips: {flips} • Heads: {heads} • Tails: {flips-heads}</div>}</div>
+        <button onClick={flip} style={{width:'100%',padding:16,background:'#0f172a',color:'#fff',borderRadius:12,border:0,fontWeight:700,fontSize:16}}>🪙 Flip Coin</button>
+      </>:comingSoon?<>
+        <div style={{padding:24,background:'#fff7ed',border:'1px solid #fed7aa',borderRadius:16,textAlign:'center',fontSize:14,lineHeight:1.6}}>🚧 <b>{tool.name} coming soon.</b><br/>This tool is not ready yet. Use other tools free.</div>
+      </>:<>
+        <textarea value={a} onChange={e=>setA(e.target.value)} placeholder={ph} style={{width:'100%',minHeight:100,padding:16,borderRadius:12,border:'1px solid #e2e8f0',background:'#f8fafc',boxSizing:'border-box'}}/>
+        <button onClick={run} style={{marginTop:16,width:'100%',padding:14,background:'#0f172a',color:'#fff',borderRadius:12,border:0,fontWeight:600}}>Run {tool.name}</button>
+        {out&&<div style={{marginTop:16,padding:16,background:'#f8fafc',borderRadius:16,border:'1px solid #e2e8f0',whiteSpace:'pre-wrap',fontSize:14}}>{out}</div>}
+      </>}
       <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid #f1f5f9',fontSize:11,color:'#94a3b8',textAlign:'center'}}>📍 Deals for {geo.city} ({geo.from})</div>
     </div>
   </div>
@@ -204,7 +213,7 @@ function ToolModal({tool,onClose}){
 function HomePage(){
   const geo=useGeo();const navigate=useNavigate()
   const [cat,setCat]=useState('All');const [q,setQ]=useState('');const [active,setActive]=useState(null)
-  const [fav,setFav]=useState(()=>JSON.parse(localStorage.getItem('fav')||'[]'))
+  const [fav,setFav]=useState(()=>{try{return JSON.parse(localStorage.getItem('fav')||'[]')}catch{return[]}})
   useEffect(()=>{localStorage.setItem('fav',JSON.stringify(fav))},[fav])
   const filtered=TOOLS.filter(t=>(cat==='All'||(cat==='Favorites'&&fav.includes(t.name))||t.cat===cat)&&(!q||t.name.toLowerCase().includes(q.toLowerCase())))
   return <div style={{maxWidth:1200,margin:'0 auto',padding:'32px 20px'}}>
@@ -222,6 +231,7 @@ function HomePage(){
         <div style={{fontWeight:600,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b'}}>{t.desc}</div>
       </div>)}
     </div>
+    {filtered.length===0&&<div style={{textAlign:'center',padding:40,color:'#94a3b8'}}>No tool found. Try another search.</div>}
     {active&&<ToolModal tool={active} onClose={()=>setActive(null)}/>}
   </div>
 }
@@ -265,10 +275,11 @@ function Layout(){
       <Route path="/discount-calculator" element={<DiscountCalculator/>}/><Route path="/fuel-cost-calculator" element={<FuelCostCalculator/>}/>
       <Route path="/unit-converter" element={<UnitConverter/>}/><Route path="/tip-calculator" element={<TipCalculator/>}/>
       <Route path="/date-calculator" element={<DateCalculator/>}/><Route path="/time-calculator" element={<TimeCalculator/>}/>
-      <Route path="/about" element={<StaticPage title="About WanaLab" content={`About WanaLab.org - Wana Based, Global Built\n\nFounder: Nasir Khan from Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan.\n\nMission: 61 free browser-based tools for researchers, freelancers and creators. No upload, private processing where possible.\n\nContact: nasir@wanalab.org`}/>}/>
-      <Route path="/privacy" element={<StaticPage title="Privacy Policy" content={`Privacy Policy - WanaLab.org - Founder Nasir Khan, Wana, South Waziristan\n\nMost tools process files in your browser. We do not sell personal data.\n\nGoogle AdSense: We use Google AdSense ads. Google may use cookies to serve ads. Opt out: https://www.google.com/settings/ads\n\nAffiliate links: Amazon, Booking.com, Aviasales and AliExpress links may earn commission at no extra cost to you.\n\nLocal storage: Favorites and approximate city are saved in your browser.\n\nContact: nasir@wanalab.org`}/>}/>
-      <Route path="/terms" element={<StaticPage title="Terms of Service" content={`Terms - WanaLab.org\n\n61 tools are free and provided as-is. Calculators are for information only, not professional advice. Do not use tools for illegal content or abuse.\n\nContact: nasir@wanalab.org - Wana, South Waziristan, Pakistan.`}/>}/>
-      <Route path="/contact" element={<StaticPage title="Contact" content={`Contact WanaLab.org\n\nFounder: Nasir Khan\nLocation: Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan\nEmail: nasir@wanalab.org\nWebsite: https://wanalab.org\n\nTool requests, bug reports and partnerships: email with screenshot and tool name. Response 24-48 hours.`}/>}/>
+      <Route path="/about" element={<StaticPage title="About WanaLab" content={"About WanaLab.org - Wana Based, Global Built\n\nFounder: Nasir Khan from Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan.\n\nMission: 61 free browser-based tools for researchers, freelancers and creators. No upload, private processing where possible.\n\nContact: nasir@wanalab.org"}/>}/>
+      <Route path="/privacy" element={<StaticPage title="Privacy Policy" content={"Privacy Policy - WanaLab.org - Founder Nasir Khan, Wana, South Waziristan\n\nMost tools process files in your browser. We do not sell personal data.\n\nGoogle AdSense: We use Google AdSense ads. Google may use cookies to serve ads. Opt out: https://www.google.com/settings/ads\n\nAffiliate links: Amazon, Booking.com, Aviasales and AliExpress links may earn commission at no extra cost to you.\n\nLocal storage: Favorites and approximate city are saved in your browser.\n\nContact: nasir@wanalab.org"}/>}/>
+      <Route path="/terms" element={<StaticPage title="Terms of Service" content={"Terms - WanaLab.org\n\n61 tools are free and provided as-is. Calculators are for information only, not professional advice. Do not use tools for illegal content or abuse.\n\nContact: nasir@wanalab.org - Wana, South Waziristan, Pakistan."}/>}/>
+      <Route path="/contact" element={<StaticPage title="Contact" content={"Contact WanaLab.org\n\nFounder: Nasir Khan\nLocation: Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan\nEmail: nasir@wanalab.org\nWebsite: https://wanalab.org\n\nTool requests, bug reports and partnerships: email with screenshot and tool name. Response 24-48 hours."}/>}/>
+      <Route path="*" element={<StaticPage title="Page Not Found" content={"This page does not exist.\n\nGo back to home and choose a tool."}/>}/>
     </Routes>
     <FloatingAffiliateButton/>
     <footer style={{textAlign:'center',padding:24,fontSize:12,color:'#94a3b8',borderTop:'1px solid #f1f5f9',marginTop:40}}>© 2026 WanaLab • Wana, South Waziristan • {TOOLS.length} tools • Founder Nasir Khan • <Link to="/about">About</Link> • <Link to="/privacy">Privacy</Link> • <Link to="/terms">Terms</Link> • <Link to="/contact">Contact</Link> • nasir@wanalab.org</footer>
