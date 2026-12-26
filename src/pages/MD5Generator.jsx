@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-// Pure JS MD5 — no library needed, works offline
 function md5(str) {
   function rl(n, c) { return (n << c) | (n >>> (32 - c)); }
   function add(x, y) { const l = (x & 0xffff) + (y & 0xffff); const m = (x >> 16) + (y >> 16) + (l >> 16); return (m << 16) | (l & 0xffff); }
@@ -16,7 +15,7 @@ function md5(str) {
   }
   function rhex(n) {
     let s = "";
-    for (let j = 0; j < 4; j++) s += ("0" + ((n >> (j * 8 + 4)) & 0x0f).toString(16) + ("0" + ((n >> (j * 8)) & 0x0f).toString(16));
+    for (let j = 0; j < 4; j++) s += ((n >> (j * 8)) & 0xff).toString(16).padStart(2, "0");
     return s;
   }
   function hex(x) { for (let i = 0; i < x.length; i++) x[i] = rhex(x[i]); return x.join(""); }
@@ -41,7 +40,6 @@ function md5(str) {
     x[0] = add(a, x[0]); x[1] = add(b, x[1]); x[2] = add(c, x[2]); x[3] = add(d, x[3]);
   }
   function md51(s) {
-    let txt = "";
     const n = s.length;
     const state = [1732584193, -271733879, -1732584194, 271733878];
     let i;
@@ -55,8 +53,7 @@ function md5(str) {
     md5cycle(state, tail);
     return state;
   }
-  function utf8Encode(s) { return unescape(encodeURIComponent(s)); }
-  return hex(md51(utf8Encode(str)));
+  return hex(md51(unescape(encodeURIComponent(str))));
 }
 
 export default function MD5Generator() {
@@ -64,7 +61,6 @@ export default function MD5Generator() {
   const [uppercase, setUppercase] = useState(false);
   const [copied, setCopied] = useState("");
   const [history, setHistory] = useState([]);
-
   const hash = input ? md5(input) : "";
   const display = uppercase ? hash.toUpperCase() : hash;
 
@@ -72,52 +68,46 @@ export default function MD5Generator() {
     if (!value) return;
     navigator.clipboard.writeText(value).then(() => { setCopied(label); setTimeout(() => setCopied(""), 2000); });
   }
-
   function addToHistory() {
     if (!input || !hash) return;
-    setHistory((h) => [{ text: input.slice(0, 30), hash: display, time: new Date().toLocaleTimeString() }, ...h].slice(0, 10));
+    setHistory((h) => [{ text: input.slice(0, 30), hash: display }, ...h].slice(0, 10));
   }
 
   return (
     <main style={{ maxWidth: 900, margin: "0 auto", padding: 16 }}>
       <h1>🔒 MD5 Generator</h1>
-      <p style={{ color: "#666", fontSize: 14 }}>Generate MD5 hash instantly. Check file integrity, verify downloads, hash passwords (for learning). Browser-only, 100% private — nothing sent to server.</p>
-
+      <p style={{ color: "#666", fontSize: 14 }}>Generate MD5 hash instantly. Browser-only, 100% private, nothing sent to server.</p>
       <label style={{ display: "block", fontSize: 13, fontWeight: 700, marginTop: 20 }}>Enter text to hash:
-        <textarea value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type text... e.g. hello world" style={{ width: "100%", minHeight: 110, marginTop: 6, padding: 14, borderRadius: 16, border: "1px solid #e2e8f0", background: "#fff", fontSize: 14, lineHeight: 1.6 }} />
+        <textarea value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type text... e.g. hello world" style={{ width: "100%", minHeight: 110, marginTop: 6, padding: 14, borderRadius: 16, border: "1px solid #e2e8f0", background: "#fff", fontSize: 14, boxSizing: "border-box" }} />
       </label>
-
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12, alignItems: "center" }}>
         <label style={{ fontSize: 13 }}><input type="checkbox" checked={uppercase} onChange={(e) => setUppercase(e.target.checked)} /> UPPERCASE hash</label>
         <button onClick={() => setInput("hello world")} style={{ padding: "10px 14px", borderRadius: 10, background: "#f1f5f9", fontWeight: 700, fontSize: 12 }}>Try "hello world"</button>
         <button onClick={() => setInput("")} style={{ padding: "10px 14px", borderRadius: 10, background: "#fff", border: "1px solid #e2e8f0", fontWeight: 700, fontSize: 12 }}>Clear</button>
       </div>
-
       {hash && (
         <div style={{ background: "#0f172a", borderRadius: 16, padding: 16, marginTop: 12 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ color: "#94a3b8", fontSize: 12, fontWeight: 700 }}>MD5 HASH • 32 chars • Live — updates as you type</span>
+            <span style={{ color: "#94a3b8", fontSize: 12, fontWeight: 700 }}>MD5 HASH • 32 chars</span>
             <button onClick={() => { copyValue("main", display); addToHistory(); }} style={{ padding: "8px 12px", borderRadius: 8, background: "#fff", fontWeight: 700, fontSize: 12 }}>{copied === "main" ? "✓ Copied!" : "📋 Copy Hash"}</button>
           </div>
           <div style={{ color: "#e2e8f0", fontSize: 16, fontWeight: 700, wordBreak: "break-all", marginTop: 10, fontFamily: "monospace" }}>{display}</div>
           <div style={{ color: "#94a3b8", fontSize: 12, marginTop: 8 }}>Input: {input.length} chars • {new Blob([input]).size} bytes</div>
         </div>
       )}
-
       {history.length > 0 && (
         <div style={{ background: "#fff", border: "1px solid #f1f5f9", borderRadius: 16, padding: 16, marginTop: 12 }}>
           <div style={{ fontSize: 13, fontWeight: 700 }}>Recent Hashes:</div>
           {history.map((h, i) => (
             <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "8px 0", borderBottom: "1px solid #f8fafc", fontSize: 12 }}>
               <span style={{ fontFamily: "monospace", wordBreak: "break-all" }}>"{h.text}" → {h.hash}</span>
-              <button onClick={() => copyValue(`h${i}`, h.hash)} style={{ padding: "6px 10px", borderRadius: 8, background: "#f1f5f9", fontWeight: 700, fontSize: 11 }}>{copied === `h${i}` ? "✓" : "Copy"}</button>
+              <button onClick={() => copyValue("h" + i, h.hash)} style={{ padding: "6px 10px", borderRadius: 8, background: "#f1f5f9", fontWeight: 700, fontSize: 11 }}>{copied === "h" + i ? "✓" : "Copy"}</button>
             </div>
           ))}
         </div>
       )}
-
       <div style={{ background: "#fef3c7", border: "1px solid #fde68a", borderRadius: 16, padding: 14, marginTop: 12, fontSize: 12, lineHeight: 1.6 }}>
-        ⚠️ <b>MD5 is NOT secure for passwords.</b> Use bcrypt / SHA-256 for real security. MD5 is fine for checksums and file verification only.
+        ⚠️ <b>MD5 is NOT secure for passwords.</b> Use bcrypt / SHA-256 for real security. MD5 is fine for checksums only.
       </div>
     </main>
   );
