@@ -1,4 +1,4 @@
-// WanaLab v7.0 - 61 Tools - Founder Nasir Khan, Wana
+// WanaLab v7.1 - 61 Tools - Founder Nasir Khan, Wana
 import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom'
 import Translator from './pages/Translator.jsx'
@@ -51,6 +51,15 @@ import UnitConverter from './pages/UnitConverter.jsx'
 import TipCalculator from './pages/TipCalculator.jsx'
 import DateCalculator from './pages/DateCalculator.jsx'
 import TimeCalculator from './pages/TimeCalculator.jsx'
+import PDFMerger from './pages/PDFMerger.jsx'
+import PDFSplitter from './pages/PDFSplitter.jsx'
+import PDFCompressor from './pages/PDFCompressor.jsx'
+import ImageToPDF from './pages/ImageToPDF.jsx'
+import PDFToImage from './pages/PDFToImage.jsx'
+import InstagramDP from './pages/InstagramDP.jsx'
+import HashtagAnalyzer from './pages/HashtagAnalyzer.jsx'
+import YoutubeTitleGenerator from './pages/YoutubeTitleGenerator.jsx'
+import BioGenerator from './pages/BioGenerator.jsx'
 
 const getAliLink=()=>'https://www.aliexpress.com'
 const getAviaLink=(f,t)=>`https://www.aviasales.com/search/${f}${t}`
@@ -124,15 +133,15 @@ const TOOLS=[
 {cat:"Daily",name:"Time Calculator",type:"timecalc",desc:"Add subtract time",icon:"⏰",color:"#ec4899",path:"/time-calculator"},
 {cat:"Daily",name:"Random Number",type:"random",desc:"Random number generator",icon:"🎲",color:"#ec4899"},
 {cat:"Daily",name:"Coin Flip",type:"coinflip",desc:"Heads or tails",icon:"🪙",color:"#ec4899"},
-{cat:"PDF",name:"PDF Merger",type:"pdfmerge",desc:"Merge multiple PDFs",icon:"📄",color:"#ef4444"},
-{cat:"PDF",name:"PDF Splitter",type:"pdfsplit",desc:"Split PDF pages",icon:"✂️",color:"#ef4444"},
-{cat:"PDF",name:"PDF Compressor",type:"pdfcompress",desc:"Reduce PDF size",icon:"🗜️",color:"#ef4444"},
-{cat:"PDF",name:"Image to PDF",type:"img2pdf",desc:"Convert images to PDF",icon:"🖼️",color:"#ef4444"},
-{cat:"PDF",name:"PDF to Image",type:"pdf2img",desc:"Convert PDF to images",icon:"📄",color:"#ef4444"},
-{cat:"Social",name:"Instagram DP Downloader",type:"instadp",desc:"HD profile pic download",icon:"📸",color:"#e1306c"},
-{cat:"Social",name:"Hashtag Analyzer",type:"hashtaganalyze",desc:"Analyze hashtag performance",icon:"📈",color:"#e1306c"},
-{cat:"Social",name:"YouTube Title Generator",type:"yttitle",desc:"Generate viral titles",icon:"💡",color:"#ef4444"},
-{cat:"Social",name:"Bio Generator",type:"bio",desc:"Instagram bio generator",icon:"✍️",color:"#e1306c"},
+{cat:"PDF",name:"PDF Merger",type:"pdfmerge",desc:"Merge multiple PDFs",icon:"📄",color:"#ef4444",path:"/pdf-merger"},
+{cat:"PDF",name:"PDF Splitter",type:"pdfsplit",desc:"Split PDF pages",icon:"✂️",color:"#ef4444",path:"/pdf-splitter"},
+{cat:"PDF",name:"PDF Compressor",type:"pdfcompress",desc:"Reduce PDF size",icon:"🗜️",color:"#ef4444",path:"/pdf-compressor"},
+{cat:"PDF",name:"Image to PDF",type:"img2pdf",desc:"Convert images to PDF",icon:"🖼️",color:"#ef4444",path:"/image-to-pdf"},
+{cat:"PDF",name:"PDF to Image",type:"pdf2img",desc:"Convert PDF to images",icon:"📄",color:"#ef4444",path:"/pdf-to-image"},
+{cat:"Social",name:"Instagram DP Downloader",type:"instadp",desc:"HD profile pic download",icon:"📸",color:"#e1306c",path:"/instagram-dp-downloader"},
+{cat:"Social",name:"Hashtag Analyzer",type:"hashtaganalyze",desc:"Analyze hashtag performance",icon:"📈",color:"#e1306c",path:"/hashtag-analyzer"},
+{cat:"Social",name:"YouTube Title Generator",type:"yttitle",desc:"Generate viral titles",icon:"💡",color:"#ef4444",path:"/youtube-title-generator"},
+{cat:"Social",name:"Bio Generator",type:"bio",desc:"Instagram bio generator",icon:"✍️",color:"#e1306c",path:"/bio-generator"},
 ]
 
 function StaticPage({title,content}){
@@ -149,7 +158,7 @@ function TopAffiliateBar(){
     {icon:'🔥',label:'AliExpress 70% OFF',link:getAliLink(),bg:'#ff4747',color:'#fff'}]
   useEffect(()=>{const t=setInterval(()=>setIndex(i=>(i+1)%4),4000);return()=>clearInterval(t)},[])
   const c=deals[index]
-  return <div style={{background:'#0f172a',color:'#fff',fontSize:12,position:'sticky',top:0,zIndex:30}}><div style={{display:'flex',alignItems:'center',maxWidth:1200,margin:'0 auto'}}><div style={{padding:'8px 10px',background:'#1e293b',fontSize:11}}>📍 {geo.loading?'...':geo.city}</div><a href={c.link} target="_blank" rel="noopener noreferrer" style={{flex:1,display:'flex',justifyContent:'center',gap:8,padding:8,background:c.bg,color:c.color,textDecoration:'none',fontWeight:700}}><span>{c.icon}</span><span>{c.label}</span></a></div></div>
+  return <div style={{background:'#0f172a',color:'#fff',fontSize:12}}><div style={{display:'flex',alignItems:'center',maxWidth:1200,margin:'0 auto'}}><div style={{padding:'8px 10px',background:'#1e293b',fontSize:11}}>📍 {geo.loading?'...':geo.city}</div><a href={c.link} target="_blank" rel="noopener noreferrer" style={{flex:1,display:'flex',justifyContent:'center',gap:8,padding:8,background:c.bg,color:c.color,textDecoration:'none',fontWeight:700}}><span>{c.icon}</span><span>{c.label}</span></a></div></div>
 }
 
 function FloatingAffiliateButton(){
@@ -180,15 +189,11 @@ function ToolModal({tool,onClose}){
   useEffect(()=>{document.title=tool.name+" - WanaLab.org";return()=>{document.title="WanaLab.org - Wana Based, Global Built - 61 Tools"}},[tool])
   const flip=()=>{const h=Math.random()<.5;setCoin(h?'👑':'🪙');setOut(h?'Heads':'Tails');setFlips(f=>f+1);if(h)setHeads(x=>x+1)}
   const run=()=>{
-    const t=tool.type,v=a.trim()
-    if(t==='random'){const p=v.split(/[-, ]+/).map(Number);const lo=isNaN(p[0])?1:p[0],hi=isNaN(p[1])?100:p[1];const min=Math.min(lo,hi),max=Math.max(lo,hi);return setOut(`🎲 ${Math.floor(Math.random()*(max-min+1))+min}\nRange: ${min} to ${max}`)}
-    if(t==='yttitle'){const k=v||'My Video';return setOut([`How to ${k} (Step by Step)`,`${k} - Nobody Tells You This!`,`I Tried ${k} for 30 Days`,`${k} in 5 Minutes - Beginner Guide`,`Stop Doing ${k} Wrong!`,`${k}: Complete Guide 2026`].join('\n'))}
-    if(t==='bio'){const k=v||'Creator';return setOut([`✨ ${k} | Wana Based, Global Built`,`🚀 ${k}\n📍 Pakistan\n💡 Creating daily`,`${k} • Dream • Build • Repeat ✨`].join('\n\n'))}
-    if(t==='hashtaganalyze'){const tags=v.match(/#\w+/g)||[];return setOut(tags.length?`Total: ${tags.length}\nUnique: ${new Set(tags.map(x=>x.toLowerCase())).size}\n${tags.join(' ')}\n\nTip: 5-15 relevant hashtags work best.`:'Paste caption with #hashtags first.')}
+    const p=a.trim().split(/[-, ]+/).map(Number);const lo=isNaN(p[0])?1:p[0],hi=isNaN(p[1])?100:p[1]
+    const min=Math.min(lo,hi),max=Math.max(lo,hi)
+    setOut(`🎲 ${Math.floor(Math.random()*(max-min+1))+min}\nRange: ${min} to ${max}`)
   }
   const isCoin=tool.type==='coinflip'
-  const comingSoon=['pdfmerge','pdfsplit','pdfcompress','img2pdf','pdf2img','instadp'].includes(tool.type)
-  const ph=tool.type==='random'?'Example: 1-100':tool.type==='yttitle'?'Enter video topic':tool.type==='bio'?'Enter name / profession':'Enter text...'
   return <div onClick={onClose} style={{position:'fixed',inset:0,background:'rgba(15,23,42,.6)',backdropFilter:'blur(8px)',zIndex:100,display:'flex',justifyContent:'center',alignItems:'center',padding:16}}>
     <div onClick={e=>e.stopPropagation()} style={{background:'#fff',borderRadius:24,padding:24,width:'100%',maxWidth:560,maxHeight:'90vh',overflow:'auto',boxSizing:'border-box'}}>
       <div style={{display:'flex',justifyContent:'space-between',marginBottom:20}}>
@@ -198,10 +203,8 @@ function ToolModal({tool,onClose}){
       {isCoin?<>
         <div style={{textAlign:'center',padding:'12px 0'}}><div style={{fontSize:96,lineHeight:1}}>{coin}</div><div style={{fontSize:28,fontWeight:800,marginTop:12}}>{out||'Heads or Tails?'}</div>{flips>0&&<div style={{fontSize:13,color:'#64748b',marginTop:6}}>Flips: {flips} • Heads: {heads} • Tails: {flips-heads}</div>}</div>
         <button onClick={flip} style={{width:'100%',padding:16,background:'#0f172a',color:'#fff',borderRadius:12,border:0,fontWeight:700,fontSize:16}}>🪙 Flip Coin</button>
-      </>:comingSoon?<>
-        <div style={{padding:24,background:'#fff7ed',border:'1px solid #fed7aa',borderRadius:16,textAlign:'center',fontSize:14,lineHeight:1.6}}>🚧 <b>{tool.name} coming soon.</b><br/>This tool is not ready yet. Use other tools free.</div>
       </>:<>
-        <textarea value={a} onChange={e=>setA(e.target.value)} placeholder={ph} style={{width:'100%',minHeight:100,padding:16,borderRadius:12,border:'1px solid #e2e8f0',background:'#f8fafc',boxSizing:'border-box'}}/>
+        <textarea value={a} onChange={e=>setA(e.target.value)} placeholder="Example: 1-100" style={{width:'100%',minHeight:100,padding:16,borderRadius:12,border:'1px solid #e2e8f0',background:'#f8fafc',boxSizing:'border-box'}}/>
         <button onClick={run} style={{marginTop:16,width:'100%',padding:14,background:'#0f172a',color:'#fff',borderRadius:12,border:0,fontWeight:600}}>Run {tool.name}</button>
         {out&&<div style={{marginTop:16,padding:16,background:'#f8fafc',borderRadius:16,border:'1px solid #e2e8f0',whiteSpace:'pre-wrap',fontSize:14}}>{out}</div>}
       </>}
@@ -216,7 +219,7 @@ function HomePage(){
   const [fav,setFav]=useState(()=>{try{return JSON.parse(localStorage.getItem('fav')||'[]')}catch{return[]}})
   useEffect(()=>{localStorage.setItem('fav',JSON.stringify(fav))},[fav])
   const filtered=TOOLS.filter(t=>(cat==='All'||(cat==='Favorites'&&fav.includes(t.name))||t.cat===cat)&&(!q||t.name.toLowerCase().includes(q.toLowerCase())))
-  return <div style={{maxWidth:1200,margin:'0 auto',padding:'32px 20px'}}>
+  return <div style={{maxWidth:1200,margin:'0 auto',padding:'24px 14px'}}>
     <div style={{textAlign:'center',maxWidth:700,margin:'0 auto 24px'}}>
       <h1 style={{fontSize:32,lineHeight:1.15}}>Wana Based. Global Built.<br/>61 tools {geo.loading?'':`for ${geo.city}`}</h1>
       <p style={{color:'#64748b'}}>Built in Wana, South Waziristan • Universal Translator from {geo.city}</p>
@@ -225,7 +228,7 @@ function HomePage(){
         {['All','Featured','Image','Text','Dev','Daily','PDF','Social','Favorites'].map(c=><button key={c} onClick={()=>setCat(c)} style={{padding:'6px 14px',borderRadius:999,border:'1px solid #e2e8f0',background:cat===c?'#0f172a':'#fff',color:cat===c?'#fff':'#475569',cursor:'pointer'}}>{c}</button>)}
       </div>
     </div>
-    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(190px,1fr))',gap:14}}>
+    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(150px,1fr))',gap:10}}>
       {filtered.map(t=><div key={t.name} onClick={()=>t.path?navigate(t.path):setActive(t)} style={{background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:16,cursor:'pointer'}}>
         <div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}><div style={{width:40,height:40,borderRadius:10,background:`${t.color}14`,color:t.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{t.icon}</div><button onClick={e=>{e.stopPropagation();setFav(p=>p.includes(t.name)?p.filter(x=>x!==t.name):[...p,t.name])}} style={{background:'transparent',border:0,color:fav.includes(t.name)?'#f59e0b':'#cbd5e1'}}>{fav.includes(t.name)?'★':'☆'}</button></div>
         <div style={{fontWeight:600,fontSize:14,marginBottom:4}}>{t.name}</div><div style={{fontSize:11,color:'#64748b'}}>{t.desc}</div>
@@ -275,6 +278,11 @@ function Layout(){
       <Route path="/discount-calculator" element={<DiscountCalculator/>}/><Route path="/fuel-cost-calculator" element={<FuelCostCalculator/>}/>
       <Route path="/unit-converter" element={<UnitConverter/>}/><Route path="/tip-calculator" element={<TipCalculator/>}/>
       <Route path="/date-calculator" element={<DateCalculator/>}/><Route path="/time-calculator" element={<TimeCalculator/>}/>
+      <Route path="/pdf-merger" element={<PDFMerger/>}/><Route path="/pdf-splitter" element={<PDFSplitter/>}/>
+      <Route path="/pdf-compressor" element={<PDFCompressor/>}/><Route path="/image-to-pdf" element={<ImageToPDF/>}/>
+      <Route path="/pdf-to-image" element={<PDFToImage/>}/><Route path="/instagram-dp-downloader" element={<InstagramDP/>}/>
+      <Route path="/hashtag-analyzer" element={<HashtagAnalyzer/>}/><Route path="/youtube-title-generator" element={<YoutubeTitleGenerator/>}/>
+      <Route path="/bio-generator" element={<BioGenerator/>}/>
       <Route path="/about" element={<StaticPage title="About WanaLab" content={"About WanaLab.org - Wana Based, Global Built\n\nFounder: Nasir Khan from Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan.\n\nMission: 61 free browser-based tools for researchers, freelancers and creators. No upload, private processing where possible.\n\nContact: nasir@wanalab.org"}/>}/>
       <Route path="/privacy" element={<StaticPage title="Privacy Policy" content={"Privacy Policy - WanaLab.org - Founder Nasir Khan, Wana, South Waziristan\n\nMost tools process files in your browser. We do not sell personal data.\n\nGoogle AdSense: We use Google AdSense ads. Google may use cookies to serve ads. Opt out: https://www.google.com/settings/ads\n\nAffiliate links: Amazon, Booking.com, Aviasales and AliExpress links may earn commission at no extra cost to you.\n\nLocal storage: Favorites and approximate city are saved in your browser.\n\nContact: nasir@wanalab.org"}/>}/>
       <Route path="/terms" element={<StaticPage title="Terms of Service" content={"Terms - WanaLab.org\n\n61 tools are free and provided as-is. Calculators are for information only, not professional advice. Do not use tools for illegal content or abuse.\n\nContact: nasir@wanalab.org - Wana, South Waziristan, Pakistan."}/>}/>
