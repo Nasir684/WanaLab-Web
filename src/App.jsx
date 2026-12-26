@@ -1,6 +1,7 @@
-// WanaLab v7.1 - 61 Tools - Founder Nasir Khan, Wana
+// WanaLab v7.2 - 61 Tools - Founder Nasir Khan, Wana
 import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom'
+import logo from '../images/Icon.png'
 import Translator from './pages/Translator.jsx'
 import YoutubeThumbnail from './pages/YoutubeThumbnail.jsx'
 import Weather from './pages/Weather.jsx'
@@ -221,6 +222,7 @@ function HomePage(){
   const filtered=TOOLS.filter(t=>(cat==='All'||(cat==='Favorites'&&fav.includes(t.name))||t.cat===cat)&&(!q||t.name.toLowerCase().includes(q.toLowerCase())))
   return <div style={{maxWidth:1200,margin:'0 auto',padding:'24px 14px'}}>
     <div style={{textAlign:'center',maxWidth:700,margin:'0 auto 24px'}}>
+      <img src={logo} alt="WanaLab" style={{width:84,height:84,borderRadius:999,objectFit:'cover'}}/>
       <h1 style={{fontSize:32,lineHeight:1.15}}>Wana Based. Global Built.<br/>61 tools {geo.loading?'':`for ${geo.city}`}</h1>
       <p style={{color:'#64748b'}}>Built in Wana, South Waziristan • Universal Translator from {geo.city}</p>
       <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search 61 tools..." style={{width:'100%',maxWidth:480,padding:'14px 20px',borderRadius:999,border:'1px solid #e2e8f0',boxSizing:'border-box'}}/>
@@ -243,8 +245,8 @@ function Layout(){
   return <div style={{fontFamily:'Inter,system-ui,sans-serif',background:'#fcfcfd',minHeight:'100vh',color:'#0f172a'}}>
     <TopAffiliateBar/>
     <header style={{position:'sticky',top:0,zIndex:20,background:'rgba(255,255,255,.85)',backdropFilter:'blur(12px)',borderBottom:'1px solid #f1f5f9'}}>
-      <div style={{maxWidth:1200,margin:'0 auto',padding:'14px 20px',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-        <Link to="/" style={{display:'flex',gap:10,textDecoration:'none',color:'#0f172a'}}><div style={{width:32,height:32,borderRadius:8,background:'#0f172a',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700}}>W</div><div><div style={{fontWeight:700}}>WanaLab</div><div style={{fontSize:11,color:'#64748b'}}>Wana Based • {TOOLS.length} tools</div></div></Link>
+      <div style={{maxWidth:1200,margin:'0 auto',padding:'10px 16px',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+        <Link to="/" style={{display:'flex',gap:10,alignItems:'center',textDecoration:'none',color:'#0f172a'}}><img src={logo} alt="WanaLab" style={{width:40,height:40,borderRadius:999,objectFit:'cover'}}/><div><div style={{fontWeight:700}}>WanaLab</div><div style={{fontSize:11,color:'#64748b'}}>Wana Based • {TOOLS.length} tools</div></div></Link>
         <div style={{display:'flex',gap:8}}><Link to="/about" style={{padding:'8px 14px',borderRadius:999,border:'1px solid #e2e8f0',background:'#fff',fontSize:13,textDecoration:'none',color:'#0f172a'}}>About</Link><Link to="/contact" style={{padding:'8px 14px',borderRadius:999,background:'#0f172a',color:'#fff',fontSize:13,textDecoration:'none'}}>Contact</Link></div>
       </div>
     </header>
@@ -290,7 +292,10 @@ function Layout(){
       <Route path="*" element={<StaticPage title="Page Not Found" content={"This page does not exist.\n\nGo back to home and choose a tool."}/>}/>
     </Routes>
     <FloatingAffiliateButton/>
-    <footer style={{textAlign:'center',padding:24,fontSize:12,color:'#94a3b8',borderTop:'1px solid #f1f5f9',marginTop:40}}>© 2026 WanaLab • Wana, South Waziristan • {TOOLS.length} tools • Founder Nasir Khan • <Link to="/about">About</Link> • <Link to="/privacy">Privacy</Link> • <Link to="/terms">Terms</Link> • <Link to="/contact">Contact</Link> • nasir@wanalab.org</footer>
+    <footer style={{textAlign:'center',padding:24,fontSize:12,color:'#94a3b8',borderTop:'1px solid #f1f5f9',marginTop:40}}>
+      <img src={logo} alt="WanaLab" style={{width:44,height:44,borderRadius:999,objectFit:'cover'}}/><br/>
+      © 2026 WanaLab • Wana, South Waziristan • {TOOLS.length} tools • Founder Nasir Khan • <Link to="/about">About</Link> • <Link to="/privacy">Privacy</Link> • <Link to="/terms">Terms</Link> • <Link to="/contact">Contact</Link> • nasir@wanalab.org
+    </footer>
   </div>
 }
 
