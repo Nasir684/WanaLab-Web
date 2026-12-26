@@ -61,7 +61,7 @@ import HashtagAnalyzer from './pages/HashtagAnalyzer.jsx'
 import YoutubeTitleGenerator from './pages/YoutubeTitleGenerator.jsx'
 import BioGenerator from './pages/BioGenerator.jsx'
 
-const LOGO='/Icon-512.png'
+const LOGO='/icon-512.png'
 const getAliLink=()=>'https://www.aliexpress.com'
 const getAviaLink=(f,t)=>`https://www.aviasales.com/search/${f}${t}`
 const getBookingLink=c=>`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(c)}`
