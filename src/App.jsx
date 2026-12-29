@@ -1,6 +1,6 @@
 // WanaLab v7.3 - 61 Tools - Founder Nasir Khan, Wana
 import { useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom'
 import Translator from './pages/Translator.jsx'
 import YoutubeThumbnail from './pages/YoutubeThumbnail.jsx'
 import Weather from './pages/Weather.jsx'
@@ -145,6 +145,19 @@ const TOOLS=[
 {cat:"Social",name:"Bio Generator",type:"bio",desc:"Instagram bio generator",icon:"✍️",color:"#e1306c",path:"/bio-generator"},
 ]
 
+function SeoManager(){
+  const {pathname}=useLocation()
+  useEffect(()=>{
+    const tool=TOOLS.find(t=>t.path===pathname)
+    const url='https://www.wanalab.org'+(pathname==='/'?'/':pathname)
+    document.title=tool?tool.name+' - Free Online Tool | WanaLab':'WanaLab Tools - 61 Free Online Tools'
+    const set=(sel,attr,val)=>{let e=document.querySelector(sel);if(!e){e=document.createElement(sel.startsWith('link')?'link':'meta');if(sel.includes('canonical'))e.rel='canonical';if(sel.includes('description'))e.name='description';document.head.appendChild(e)}e.setAttribute(attr,val)}
+    set('link[rel="canonical"]','href',url)
+    set('meta[name="description"]','content',tool?tool.name+': '+tool.desc+'. Free online, no signup, works on mobile.':'61 free online tools: image, PDF, text, developer and calculator tools. No signup.')
+  },[pathname])
+  return null
+}
+
 function StaticPage({title,content}){
   useEffect(()=>{document.title=title+" - WanaLab.org"},[title])
   return <div style={{maxWidth:800,margin:'0 auto',padding:'32px 20px'}}><h1 style={{fontSize:28}}>{title}</h1><div style={{marginTop:16,background:'#fff',border:'1px solid #f1f5f9',borderRadius:16,padding:20,fontSize:14,lineHeight:1.7,whiteSpace:'pre-wrap'}}>{content}</div><Link to="/" style={{display:'inline-block',marginTop:16,color:'#0284c7'}}>← Back to Home</Link></div>
@@ -247,6 +260,7 @@ function HomePage(){
 
 function Layout(){
   return <div style={{fontFamily:'Inter,system-ui,sans-serif',background:'#fcfcfd',minHeight:'100vh',color:'#0f172a'}}>
+    <SeoManager/>
     <TopAffiliateBar/>
     <header style={{position:'sticky',top:0,zIndex:20,background:'rgba(255,255,255,.88)',backdropFilter:'blur(12px)',borderBottom:'1px solid #f1f5f9'}}>
       <div style={{maxWidth:1200,margin:'0 auto',padding:'10px 16px',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
@@ -299,6 +313,7 @@ function Layout(){
     <footer style={{textAlign:'center',padding:24,fontSize:12,color:'#94a3b8',borderTop:'1px solid #f1f5f9',marginTop:40,lineHeight:1.8}}>
       <img src={LOGO} alt="WanaLab" style={{width:44,height:44,borderRadius:999,objectFit:'cover'}}/><br/>
       © 2026 WanaLab Tools • {TOOLS.length} tools • Founder Nasir Khan, Wana<br/>
+      <div style={{maxWidth:900,margin:'0 auto 12px',lineHeight:2}}>{TOOLS.filter(t=>t.path).map(t=><span key={t.path}><Link to={t.path}>{t.name}</Link>{' • '}</span>)}</div>
       <Link to="/about">About</Link> • <Link to="/privacy">Privacy</Link> • <Link to="/terms">Terms</Link> • <Link to="/contact">Contact</Link> • nasir@wanalab.org
     </footer>
   </div>
