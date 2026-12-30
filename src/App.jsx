@@ -345,8 +345,8 @@ function Layout(){
     <footer style={{textAlign:'center',padding:24,fontSize:12,color:'#94a3b8',borderTop:'1px solid #f1f5f9',marginTop:40,lineHeight:1.8}}>
       <img src={LOGO} alt="WanaLab" style={{width:44,height:44,borderRadius:999,objectFit:'cover'}}/><br/>
       © 2026 WanaLab Tools • {TOOLS.length} tools • Founder Nasir Khan, Wana<br/>
-      <div style={{maxWidth:900,margin:'0 auto 12px',lineHeight:2}}>{TOOLS.filter(t=>t.path).map(t=><span key={t.path}><Link to={t.path}>{t.name}</Link>{' • '}</span>)}</div>
-      <Link to="/about">About</Link> • <Link to="/privacy">Privacy</Link> • <Link to="/terms">Terms</Link> • <Link to="/contact">Contact</Link> • nasir@wanalab.org
+      <div style={{maxWidth:900,margin:'0 auto 12px',lineHeight:2,fontSize:11}}>{TOOLS.filter(t=>t.path).map(t=><span key={t.path}><Link to={t.path} style={{color:'#94a3b8',textDecoration:'none'}}>{t.name}</Link>{' • '}</span>)}</div>
+      <Link to="/about" style={{color:'#64748b',textDecoration:'none'}}>About</Link> • <Link to="/privacy" style={{color:'#64748b',textDecoration:'none'}}>Privacy</Link> • <Link to="/terms" style={{color:'#64748b',textDecoration:'none'}}>Terms</Link> • <Link to="/contact" style={{color:'#64748b',textDecoration:'none'}}>Contact</Link> • nasir@wanalab.org
     </footer>
   </div>
 }
