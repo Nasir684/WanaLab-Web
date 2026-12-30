@@ -258,6 +258,37 @@ function HomePage(){
   </div>
 }
 
+function ToolContent(){
+  const {pathname}=useLocation()
+  const tool=TOOLS.find(t=>t.path===pathname)
+  if(!tool)return null
+  const steps={
+    Image:['Choose or drag your image into the tool above.','Adjust the settings for '+tool.name+' as you need.','Click the main button and wait a few seconds.','Download the finished image to your phone or computer.'],
+    PDF:['Select your PDF file from your device.','Choose the pages or settings you need.','Click the main button to process the file.','Download the result when it is ready.'],
+    Text:['Type or paste your text in the box above.','Choose the option you want for '+tool.name+'.','Click the button to get your result instantly.','Copy the result or download it if that option is shown.'],
+    Dev:['Enter your input in the box above.','Check the options and adjust them if needed.','Click the button to run '+tool.name+'.','Copy the output and use it in your project.'],
+    Daily:['Enter the numbers asked for above.','Double-check the values before calculating.','Click calculate to see the result instantly.','Change any value and calculate again, as many times as you like.'],
+    Social:['Enter the username, topic or text asked for above.','Choose the style or option you prefer.','Click the button to generate your result.','Copy it and paste it into your social media app.'],
+    Featured:['Enter your link, text or city in the box above.','Choose the option you need.','Click the button and wait for the result.','Download or copy the result for free.']
+  }[tool.cat]||['Enter your input above.','Choose your options.','Click the main button.','Copy or download your result.']
+  const h={fontSize:20,fontWeight:800,margin:'28px 0 8px'}
+  const p={fontSize:15,lineHeight:1.8,color:'#334155',margin:'0 0 12px'}
+  return <section style={{maxWidth:800,margin:'0 auto',padding:'8px 20px 32px'}}>
+    <h2 style={h}>About {tool.name}</h2>
+    <p style={p}>{tool.name} is a free online tool from WanaLab. {tool.desc}. It works directly in your browser on mobile and computer, with no signup, no installation and no watermark. Whether you are a student, freelancer, creator or office worker, you can finish this task in a few seconds instead of installing heavy software.</p>
+    <p style={p}>Many similar websites force you to create an account, wait in a queue, or pay before downloading. WanaLab keeps {tool.name} simple and free for everyone, including users on slow internet connections in Pakistan and around the world.</p>
+    <h2 style={h}>How to use {tool.name}</h2>
+    <ol style={{...p,paddingLeft:22}}>{steps.map(s=><li key={s} style={{marginBottom:6}}>{s}</li>)}</ol>
+    <h2 style={h}>Why use WanaLab?</h2>
+    <p style={p}>WanaLab offers 61 free tools in one place, including image tools, PDF tools, text tools, developer tools and daily calculators. You do not need to visit a different website for every small task. Bookmark WanaLab and use {tool.name} whenever you need it, at home, at work or while travelling.</p>
+    <h2 style={h}>Frequently asked questions</h2>
+    <p style={p}><strong>Is {tool.name} free?</strong><br/>Yes, it is completely free to use, with no signup and no hidden charges.</p>
+    <p style={p}><strong>Does it work on mobile?</strong><br/>Yes, WanaLab is designed for mobile first. It works on Android, iPhone, tablet and computer browsers.</p>
+    <p style={p}><strong>Is my data private?</strong><br/>Where possible, processing happens in your browser. We do not sell your personal data. Read our Privacy Policy for full details.</p>
+    <p style={p}><strong>Who made WanaLab?</strong><br/>WanaLab was founded by Nasir Khan from Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan, to give everyone free and simple online tools.</p>
+  </section>
+}
+
 function Layout(){
   return <div style={{fontFamily:'Inter,system-ui,sans-serif',background:'#fcfcfd',minHeight:'100vh',color:'#0f172a'}}>
     <SeoManager/>
@@ -309,6 +340,7 @@ function Layout(){
       <Route path="/contact" element={<StaticPage title="Contact" content={"Contact WanaLab.org\n\nFounder: Nasir Khan\nLocation: Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan\nEmail: nasir@wanalab.org\nWebsite: https://wanalab.org\n\nTool requests, bug reports and partnerships: email with screenshot and tool name. Response 24-48 hours."}/>}/>
       <Route path="*" element={<StaticPage title="Page Not Found" content={"This page does not exist.\n\nGo back to home and choose a tool."}/>}/>
     </Routes>
+    <ToolContent/>
     <FloatingAffiliateButton/>
     <footer style={{textAlign:'center',padding:24,fontSize:12,color:'#94a3b8',borderTop:'1px solid #f1f5f9',marginTop:40,lineHeight:1.8}}>
       <img src={LOGO} alt="WanaLab" style={{width:44,height:44,borderRadius:999,objectFit:'cover'}}/><br/>
