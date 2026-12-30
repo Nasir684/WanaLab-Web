@@ -261,6 +261,28 @@ function HomePage(){
 function ToolContent(){
   const {pathname}=useLocation()
   const tool=TOOLS.find(t=>t.path===pathname)
+  if(pathname==='/'){
+    const h={fontSize:20,fontWeight:800,margin:'28px 0 8px'}
+    const p={fontSize:15,lineHeight:1.8,color:'#334155',margin:'0 0 12px'}
+    return <section style={{maxWidth:800,margin:'0 auto',padding:'8px 20px 32px'}}>
+      <h2 style={h}>Free Online Tools for Everyone</h2>
+      <p style={p}>WanaLab is a free online tools website with 61 useful tools in one place. You can compress images, remove backgrounds, convert PDF files, count words, generate passwords, calculate BMI, check the weather and much more, directly from your mobile browser. There is no signup, no installation and no watermark.</p>
+      <p style={p}>Most tool websites force you to create an account, wait in a queue or pay before downloading your file. WanaLab was made to be simple and fast, especially for students, freelancers, creators and office workers in Pakistan and around the world, including people on slow internet connections.</p>
+      <h2 style={h}>What tools are available?</h2>
+      <p style={p}><strong>Image tools:</strong> Image Compressor, Image Resizer, Background Remover, Image to Text OCR, Meme Generator and Collage Maker.</p>
+      <p style={p}><strong>PDF tools:</strong> PDF Merger, PDF Splitter, PDF Compressor, Image to PDF and PDF to Image.</p>
+      <p style={p}><strong>Text and developer tools:</strong> Word Counter, Case Changer, JSON Formatter, QR Generator, Password Generator and Base64 Encoder.</p>
+      <p style={p}><strong>Daily calculators:</strong> BMI Calculator, Age Calculator, Currency Converter, Percentage Calculator, Loan EMI Calculator and Unit Converter.</p>
+      <p style={p}><strong>Social media tools:</strong> YouTube Thumbnail Downloader, YouTube Tags Extractor, Instagram DP Downloader, Hashtag Generator and Bio Generator.</p>
+      <h2 style={h}>Why people use WanaLab</h2>
+      <p style={p}>Everything is free and works on Android, iPhone, tablet and computer. Where possible, your files are processed inside your own browser, so your private photos and documents stay on your device. Bookmark WanaLab and finish small daily tasks in seconds instead of installing heavy software for every job.</p>
+      <h2 style={h}>Frequently asked questions</h2>
+      <p style={p}><strong>Is WanaLab really free?</strong><br/>Yes. All 61 tools are free to use with no signup and no hidden charges.</p>
+      <p style={p}><strong>Do I need to install an app?</strong><br/>No. Open wanalab.org in your browser and use any tool instantly.</p>
+      <p style={p}><strong>Is my data private?</strong><br/>Where possible, processing happens in your browser. We do not sell your personal data. Read our Privacy Policy for full details.</p>
+      <p style={p}><strong>Who made WanaLab?</strong><br/>WanaLab was founded by Nasir Khan from Wana, South Waziristan, Khyber Pakhtunkhwa, Pakistan, to give everyone free and simple online tools.</p>
+    </section>
+  }
   if(!tool)return null
   const steps={
     Image:['Choose or drag your image into the tool above.','Adjust the settings for '+tool.name+' as you need.','Click the main button and wait a few seconds.','Download the finished image to your phone or computer.'],
